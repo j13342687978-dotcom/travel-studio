@@ -1,0 +1,113 @@
+{
+ "说明": "排版示例，行程和数字均为虚构。素材来源见对应目录的 CSV。",
+ "template": "tour",
+ "data": {
+  "look": "海岛",
+  "photo": "示例/素材/海岛/主图_玛雅湾.jpg",
+  "focus": [
+   0.5,
+   0.2
+  ],
+  "titleArt": "示例/素材/海岛/标题.webp",
+  "title": [
+   "泰好玩",
+   "普吉岛"
+  ],
+  "route": [
+   "深圳起止",
+   "直飞 5 天 4 晚"
+  ],
+  "sections": [
+   {
+    "type": "spots",
+    "head": "必玩景点",
+    "photos": [
+     {
+      "photo": "示例/素材/海岛/007岛.jpg",
+      "t": "007 岛"
+     },
+     {
+      "photo": "示例/素材/海岛/普吉老城.jpg",
+      "t": "彩色老城",
+      "focus": [
+       0.6,
+       0.4
+      ]
+     },
+     {
+      "photo": "示例/素材/海岛/普吉大佛.jpg",
+      "t": "普吉大佛",
+      "focus": [
+       0.12,
+       0.95
+      ]
+     },
+     {
+      "photo": "示例/素材/海岛/神仙半岛.jpg",
+      "t": "神仙半岛"
+     },
+     {
+      "photo": "示例/素材/海岛/碧绿浅湾.jpg",
+      "t": "碧绿浅湾"
+     },
+     {
+      "photo": "示例/素材/海岛/海上日出.jpg",
+      "t": "海上日出"
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "icon": "bed",
+      "t": "海边酒店",
+      "d": "连住四晚不换酒店",
+      "photo": "示例/素材/海岛/示意_海边酒店.jpg"
+     },
+     {
+      "icon": "bowl",
+      "t": "泰式美食",
+      "d": "冬阴功、海鲜烧烤",
+      "photo": "示例/素材/海岛/泰式海鲜.jpg"
+     },
+     {
+      "icon": "ship",
+      "t": "两次出海",
+      "d": "浮潜用具都备好",
+      "photo": "示例/素材/海岛/示意_浮潜.jpg"
+     }
+    ]
+   },
+   {
+    "type": "strip",
+    "head": "把时间浪费在海边",
+    "photos": [
+     {
+      "photo": "示例/素材/海岛/示意_秋千.jpg",
+      "t": "沙滩秋千",
+      "focus": [
+       0.4,
+       1
+      ]
+     },
+     {
+      "photo": "示例/素材/海岛/芒果糯米饭.jpg",
+      "t": "芒果糯米饭"
+     },
+     {
+      "photo": "示例/素材/海岛/示意_海边一家.jpg",
+      "t": "踩水散步",
+      "focus": [
+       0.6,
+       0.85
+      ]
+     }
+    ]
+   }
+  ],
+  "end": "山海之间 慢慢走过",
+  "source": "示例海报：线路、价格、航班都是编的。照片 Vyacheslav Argenberg、Arthur Taksin（CC BY 4.0），Phuket@photographer.net、Sharon Hahn Darlin（CC BY 2.0），有裁切和调色；酒店、浮潜、秋千、散步为 AI 示意图",
+  "sourceShort": "示例海报：线路、价格、航班都是编的。照片 Vyacheslav Argenberg（CC BY 4.0），Phuket@photographer.net、Sharon Hahn Darlin（CC BY 2.0），有裁切和调色"
+ }
+}

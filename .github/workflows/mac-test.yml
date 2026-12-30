@@ -1,0 +1,95 @@
+# 在 GitHub 的苹果芯片云机器上，把安装、自检、全部示例从头跑一遍；另开一台试「国内镜像安装」那条路。
+# 平时不跑：只有手动点，或者推到 mac-test 分支时才跑。结果放在 mac-output 和 mac-output-cn 分支。
+name: 在 Mac 上试跑
+on:
+  workflow_dispatch:
+  push:
+    branches: [mac-test]
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: 机器
+        run: |
+          mkdir -p out
+          { sw_vers; sysctl -n machdep.cpu.brand_string hw.memsize; df -h / | tail -1; /bin/bash --version | head -1; ls -d "/Applications/Google Chrome.app"; which ffmpeg uv brew; } 2>&1 | tee out/00_机器.txt || true
+      - name: 安装
+        run: time bash .agents/kit/setup
+      - name: 自检
+        run: bash .agents/kit/kit doctor || true
+      - name: 全部海报
+        run: |
+          for i in 小红书1 小红书2 小红书3 海报1 海报2 海报3 海报4 海报5 海报6 海报7; do bash .agents/kit/kit poster $i; echo "$i 退出码 $?"; done 2>&1 | tee out/10_海报.txt
+          for t in note tour guide festival social; do bash .agents/kit/kit new poster $t 空白$t && bash .agents/kit/kit poster 空白$t --slots; done 2>&1 | tee out/11_空白模板.txt
+      - name: 视频三种
+        run: |
+          for i in 1 3 4; do time bash .agents/kit/kit render 视频$i; echo "视频$i 退出码 $?"; done 2>&1 | tee out/20_视频.txt
+      - name: 旁白
+        continue-on-error: true
+        run: |
+          { time bash .agents/kit/kit voices; time bash .agents/kit/kit voice 视频2; time bash .agents/kit/kit render 视频2; } 2>&1 | tee out/30_旁白.txt
+      - name: 苹果手机的照片
+        continue-on-error: true
+        run: |
+          {
+          bash .agents/kit/kit new video mix "试一下 新项目"
+          d=$(ls -d 项目/*试一下*); cp 示例/素材/*.mp4 示例/素材/*.mov 示例/素材/*.m4a "$d/素材/"
+          sips -s format heic "示例/素材/海湾.jpg" --out "$d/素材/横的.heic"
+          # 竖着拿手机拍的：像素是横的，靠方向标记转正。转错了会变成躺着的
+          .agents/kit/.venv/bin/python - "$d/素材" <<'PY'
+          import sys
+          from PIL import Image
+          im = Image.open("示例/素材/渔村.jpg").resize((1200, 751)); e = im.getexif(); e[0x0112] = 6
+          im.save(sys.argv[1] + "/竖的.jpg", exif=e, quality=92)
+          PY
+          sips -s format heic "$d/素材/竖的.jpg" --out "$d/素材/竖的.heic"
+          time bash .agents/kit/kit scan "$d"
+          cat "$d/素材表.json" | grep -A3 heic
+          bash .agents/kit/kit plan 视频1
+          } 2>&1 | tee out/40_照片.txt
+      - name: 在 Codex 的沙盒里试
+        continue-on-error: true
+        run: |
+          {
+          npm install -g @openai/codex >/dev/null 2>&1; codex --version
+          s() { echo "== 沙盒里：$*"; codex sandbox -P :workspace -C "$PWD" -- bash .agents/kit/kit "$@"; echo "退出码 $?"; }
+          s plan 视频1; s new poster tour 沙盒里建的; s copy 海报6 沙盒里复制的; s preview 视频1; s doctor
+          d=$(ls -d 项目/*试一下*); rm -rf "$d/缓存"; s scan "$d"
+          echo "== 不认环境变量，硬在沙盒里开 Chrome 会怎样"
+          codex sandbox -P :workspace -C "$PWD" -- env -u CODEX_SANDBOX bash .agents/kit/kit poster 沙盒里复制的; echo "退出码 $?"
+          } 2>&1 | tee out/50_沙盒.txt || true
+      - name: 结果放到 mac-output 分支
+        if: always()
+        run: |
+          cp 自检报告.txt 安装记录.txt 出错详情.txt out/ 2>/dev/null || true
+          for d in 示例/视频* 示例/海报* 示例/小红书* 项目/2*; do
+            n=$(basename "$d"); mkdir -p "out/$n"; cp -R "$d/检查" "$d/声音" "out/$n/" 2>/dev/null || true
+            for j in "$d"/成品/*.jpg; do [ -f "$j" ] && sips -s format jpeg -s formatOptions 80 --resampleWidth 900 "$j" --out "out/$n/" >/dev/null 2>&1; done
+            cp "$d"/成品/*.srt "out/$n/" 2>/dev/null || true
+            [ -f "$d/成品/成片.mp4" ] && /opt/homebrew/bin/ffmpeg -v error -y -i "$d/成品/成片.mp4" -vf scale=540:-2 -c:v libx264 -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k "out/$n/成片_小.mp4" </dev/null || true
+          done
+          cp -R 试听 out/ 2>/dev/null || true
+          du -sh out
+          git config user.name mac-test; git config user.email mac-test@local.invalid
+          git checkout -q --orphan mac-output && git rm -rfq --cached . && git add -f out && git commit -qm "Mac 试跑结果" && git push -qf origin mac-output
+
+  cn:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: 用国内镜像装一遍（不下模型）
+        run: |
+          mkdir -p out
+          { time bash .agents/kit/setup --cn --no-voice; echo "安装退出码 $?"; } 2>&1 | tee out/60_国内镜像.txt
+          { cd .agents/kit; time uv pip sync --python .venv/bin/python --index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple requirements.txt; echo "带配音的库 退出码 $?"; cd ../..; bash .agents/kit/kit poster 小红书1; echo "出图退出码 $?"; } 2>&1 | tail -40 | tee out/61_国内镜像_出图.txt
+      - name: 结果放到 mac-output-cn 分支
+        if: always()
+        run: |
+          cp 自检报告.txt out/ 2>/dev/null || true
+          git config user.name mac-test; git config user.email mac-test@local.invalid
+          git checkout -q --orphan mac-output-cn && git rm -rfq --cached . && git add -f out && git commit -qm "国内镜像安装试跑" && git push -qf origin mac-output-cn

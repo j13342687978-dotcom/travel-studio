@@ -1,0 +1,237 @@
+/* 旅行长图：一张大图＋毛笔标题＋价格＋十来张小图＋登机牌。装饰件在 art/，颜色跟着目的地走 */
+.tour { position: relative; width: 1080px; overflow: hidden; color: var(--on); font-family: var(--body); background: linear-gradient(180deg, var(--pg1) 0, var(--pg1) 1100px, var(--pg2) 1900px, var(--pg3) 100%); }
+.tour * { box-sizing: border-box; }
+.tour.island  { --pg1: #2583D2; --pg2: #1A6CC0; --pg3: #0E4F9E; --deep: #0D3E80; --veil: #06305F; --hot: #C8231A; --on: #FFFFFF; --soft: #DCEEFF; --ink: #17304F; --ink2: #51677F; --card: #FFFFFF; --cardline: #CBE2F8; --tint: #EAF4FD; --gold1: #FFF0C2; --gold2: #F3B64F; --brown: #5B300D; --onpanel: #0D3E80; }
+.tour.festive { --pg1: #B5151B; --pg2: #9E1016; --pg3: #7C0B10; --deep: #8B0E13; --veil: #3E0509; --hot: #C4161C; --on: #FFF4DA; --soft: #FFDFA8; --ink: #4A1512; --ink2: #85564A; --card: #FFF9EE; --cardline: #F1CF92; --tint: #FDEFD8; --gold1: #FFF1C4; --gold2: #F0B048; --brown: #6A1A10; --onpanel: #FFE7AE; }
+.tour.hill { --pg1: #2E9A92; --pg2: #1D7F79; --pg3: #125F5B; --deep: #0D5450; --veil: #06312F; --hot: #C2311A; --on: #FFFFFF; --soft: #D9F1EC; --ink: #173B39; --ink2: #4F6E6B; --card: #FFFFFF; --cardline: #BFE2DB; --tint: #E7F5F1; --gold1: #FFF0C2; --gold2: #EDB44E; --brown: #5B300D; --onpanel: #0D5450; }
+.tour.desert  { --pg1: #EACB95; --pg2: #E2B97C; --pg3: #D19D5C; --deep: #6E3210; --veil: #3B1B08; --hot: #A8321A; --on: #56290B; --soft: #7A4319; --ink: #4A2A14; --ink2: #7C5A3E; --card: #FFF9EC; --cardline: #E3C08A; --tint: #F8E8CB; --gold1: #FFF0C8; --gold2: #E3A548; --brown: #54270A; --onpanel: #6E3210; }
+
+/* ---------- 顶上的大图 ---------- */
+.tour .hero { position: relative; height: 1090px; padding: 0; margin: 0; }
+.tour .hero > .ph { position: absolute; inset: 0 0 -70px 0; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+.tour .ph { position: relative; inset: auto; background-size: cover; background-position: center; background-color: rgba(255,255,255,.25); }
+.tour .ph.empty span { padding: 0 8px; background: none; font-size: 21px; }
+.tour .ph.empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 14px, rgba(255,255,255,.14) 14px 28px); color: var(--ink2); font-size: 24px; text-align: center; }
+.tour .vt, .tour .vb { position: absolute; left: 0; right: 0; pointer-events: none; }
+.tour .vt { top: 0; height: 330px; background: linear-gradient(180deg, color-mix(in srgb, var(--veil) 58%, transparent), color-mix(in srgb, var(--veil) 34%, transparent) 34%, transparent); }
+.tour .vb { bottom: -70px; height: 560px; background: linear-gradient(0deg, var(--pg1) 0, color-mix(in srgb, var(--pg1) 88%, transparent) 15%, color-mix(in srgb, var(--veil) 40%, transparent) 36%, color-mix(in srgb, var(--veil) 10%, transparent) 62%, transparent 86%); }
+.tour.desert .hero > .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 18%, rgba(255,180,84,.5) 52%, rgba(255,150,46,.42)); mix-blend-mode: soft-light; }
+.tour.desert .vb { background: linear-gradient(0deg, var(--pg1) 0, color-mix(in srgb, var(--pg1) 90%, transparent) 13%, color-mix(in srgb, var(--veil) 55%, transparent) 44%, transparent 100%); }
+.tour .topart { position: absolute; left: 0; top: 0; width: 1080px; }
+
+.tour .bar { position: absolute; left: 40px; right: 40px; top: 30px; height: 62px; display: flex; align-items: center; gap: 12px; color: #fff; }
+.tour .bar .tagb { height: 48px; padding: 0 18px; border: 2px solid rgba(255,255,255,.85); border-radius: 10px; font: 700 26px/44px var(--body); background: color-mix(in srgb, var(--veil) 34%, transparent); }
+.tour .bar .grow { flex: 1; }
+.tour .bar .tagb, .tour .bar .code, .tour .bar .logo { flex: none; white-space: nowrap; }
+.tour .bar .logo img { height: 62px; max-width: 260px; object-fit: contain; display: block; }
+.tour .bar .logo { font: 400 42px/62px 'Kit Brush', var(--title); text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.tour .bar .code { font: 700 24px/1 var(--body); letter-spacing: 1px; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--veil) 46%, transparent); }
+
+.tour .ttl { position: absolute; left: 0; right: 0; top: 104px; text-align: center; }
+.tour .kick { display: table; margin: 0 auto 8px; padding: 5px 36px 8px; font: 400 46px/1.16 'Kit Brush', var(--title); color: #fff; letter-spacing: 3px; border-radius: 999px; background: color-mix(in srgb, var(--veil) 44%, transparent); text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.tour .ttl img.art { display: block; margin: 0 auto; filter: drop-shadow(0 10px 16px color-mix(in srgb, var(--veil) 55%, transparent)); }
+/* 没有生图时，用毛笔字体拼的标题。三层：最底下一圈浅边带厚度，中间厚描边，上面是带高光的渐变字 */
+.tour .let { display: inline-block; transform: rotate(-4deg); margin: 4px 0 12px; --g: #F0B040; --d: #A8641A; --b: #FFF8E6; --f: linear-gradient(176deg, #FF7A45 8%, #E3200F 46%, #B80F08 92%); }
+.tour.festive .let { --g: #FFF1CF; --d: #8A5A17; --b: #AE0E15; --f: linear-gradient(176deg, #FFF7D6 6%, #F9CD60 44%, #D08A1E 92%); }
+.tour.desert .let { --g: #F8DCA2; --d: #5A2609; --b: #74300E; --f: linear-gradient(176deg, #FFFEF6 8%, #FBE3A6 48%, #E0A244 94%); }
+.tour.hill .let { --g: #F1C35A; --d: #7A5A14; --b: #FFF9E8; --f: linear-gradient(176deg, #2FB79A 6%, #0E7F6C 48%, #075247 94%); }
+.tour .let .row { display: grid; justify-content: start; font-family: 'Kit Brush', var(--title); line-height: 1.02; white-space: nowrap; letter-spacing: -.03em; }
+.tour .let .row > span { grid-area: 1 / 1; z-index: 1; }
+/* 两行挨得近：第一行的白字和它的描边压在第二行的粗描边上面，笔画才不会被盖掉 */
+.tour .let .row > .b { z-index: 2; } .tour .let .lead > .b { z-index: 3; } .tour .let .row > .f { z-index: 4; }
+.tour .let .row i { font-style: normal; display: inline-block; padding: .04em .02em; }
+.tour .let .lead { font-size: 154px; }
+.tour .let .main { margin-top: -30px; margin-left: 84px; }
+.tour .let .g { color: var(--g); -webkit-text-stroke: .172em var(--g); text-shadow: 0 .018em 0 var(--d), 0 .032em 0 var(--d), 0 .046em 0 var(--d); filter: drop-shadow(0 10px 9px color-mix(in srgb, var(--veil) 60%, transparent)); }
+.tour .let .b { color: var(--b); -webkit-text-stroke: .118em var(--b); }
+.tour .let .lead .g { color: transparent; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
+.tour .let .lead .b { color: var(--veil); -webkit-text-stroke: .13em var(--veil); opacity: .94; }
+.tour .let .f { filter: drop-shadow(0 2px 0 rgba(255,255,255,.35)); }
+.tour .let .lead .f { color: #fff; }
+.tour .let .main .f i, .tour .let .only .f i { background: linear-gradient(180deg, rgba(255,255,255,.5) 12%, rgba(255,255,255,0) 40%), var(--f); -webkit-background-clip: text; background-clip: text; color: transparent; will-change: transform; }
+
+.tour .seal { position: absolute; width: 206px; height: 206px; transform: rotate(9deg); filter: drop-shadow(0 8px 10px rgba(0,0,0,.32)); }
+.tour .seal img { width: 100%; height: 100%; display: block; }
+.tour .seal .tx { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 400 56px/1.04 'Kit Brush', var(--title); text-shadow: 0 3px 5px rgba(90,0,0,.55); text-align: center; white-space: nowrap; }
+.tour .seal .tx small { font: 700 22px/1.3 var(--body); margin-top: 6px; color: #FFF1C6; text-shadow: none; }
+
+.tour .cap { position: absolute; left: 0; height: 84px; transform: rotate(-2.4deg); filter: drop-shadow(0 7px 9px rgba(0,0,0,.34)); white-space: nowrap; }
+.tour .cap .in { height: 84px; border-style: solid; border-width: 0 46px; border-image: url('art/capsule.webp') 0 170 0 170 fill stretch; display: flex; align-items: center; gap: 22px; color: var(--brown); font: 900 41px/1 var(--title); padding: 0 8px 3px; }
+.tour .cap .in u { width: 3px; height: 40px; background: var(--brown); opacity: .55; }
+
+/* ---------- 价格 ---------- */
+.tour .deal { position: absolute; left: 34px; right: 34px; bottom: 4px; display: flex; align-items: flex-end; gap: 24px; color: #fff; }
+.tour .deal .l { flex: 1; min-width: 0; display: block; }
+.tour .promo { display: inline-block; font: 400 62px/1.05 'Kit Brush', var(--title); color: #FFE94F; paint-order: stroke fill; -webkit-text-stroke: 12px #B3140C; transform: rotate(-3deg); margin: 0 0 -26px 18px; position: relative; z-index: 2; letter-spacing: 1px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.35)); }
+.tour .pr { display: flex; align-items: center; gap: 14px; }
+.tour .boom { position: relative; width: 470px; height: 312px; flex: none; margin-left: -14px; filter: drop-shadow(0 9px 11px rgba(0,0,0,.36)); }
+.tour .boom img { width: 100%; height: 100%; display: block; }
+.tour .boom .v { position: absolute; inset: 0 0 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-3deg); }
+.tour .num { display: flex; align-items: flex-start; font: 900 132px/.94 var(--title); font-style: normal; color: #FFEE57; paint-order: stroke fill; -webkit-text-stroke: 10px #8F0A05; letter-spacing: -3px; }
+.tour .num .s { font-size: .37em; margin: .24em .1em 0 0; -webkit-text-stroke-width: 7px; letter-spacing: 0; }
+.tour .num.word { font-size: 92px; letter-spacing: 2px; }
+.tour .unit { font: 700 31px/1.2 var(--body); color: #fff; margin-top: 8px; text-shadow: 0 2px 3px rgba(110,0,0,.7); }
+.tour .off { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.tour .off s { font: 700 32px/1 var(--title); color: #fff; padding: 8px 14px 10px; border-radius: 10px; background: color-mix(in srgb, var(--veil) 62%, transparent); text-decoration-thickness: 3px; text-decoration-color: #FFD9A0; }
+.tour .off b { font: 400 42px/1 'Kit Brush', var(--title); color: var(--brown); background: linear-gradient(180deg, var(--gold1), var(--gold2)); padding: 9px 18px 11px; border-radius: 12px 12px 12px 2px; box-shadow: 0 5px 9px rgba(0,0,0,.28); }
+.tour .info { margin-top: 6px; padding: 12px 18px 13px; border-radius: 18px; background: color-mix(in srgb, var(--veil) 62%, transparent); }
+.tour .go { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 0 16px; font: 700 34px/1.3 var(--title); }
+.tour .go .ds { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 3px; }
+.tour .go .lb { font: 400 36px/1 'Kit Brush', var(--title); color: var(--brown); background: linear-gradient(180deg, var(--gold1), var(--gold2)); border-radius: 9px; padding: 7px 14px 9px; text-shadow: none; }
+.tour .go .m { white-space: nowrap; }
+.tour .go .m em { font-style: normal; color: #FFE98A; }
+.tour .go + .fee { margin-top: 8px; }
+.tour .fee { font: 500 26px/1.42 var(--body); color: #fff; }
+.tour .deal .r { width: 232px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.tour .deal .r .seal { position: static; width: 214px; height: 214px; transform: rotate(-7deg); position: relative; }
+.tour .deal .r .seal .tx { font-size: 46px; }
+.tour .qr { width: 214px; background: #fff; border-radius: 16px; padding: 11px 11px 9px; text-align: center; color: #26323d; font: 700 24px/1.3 var(--body); box-shadow: 0 8px 14px rgba(0,0,0,.26); }
+.tour .qr img, .tour .qr .no { width: 192px; height: 192px; display: block; margin-bottom: 6px; object-fit: contain; }
+.tour .qr .no { border: 3px dashed #9fb0c0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #6d7f90; }
+.tour .qr .tel { font: 900 27px/1.35 var(--title); color: var(--deep); white-space: nowrap; }
+
+/* 腰带：五个小图标 */
+.tour .badges { position: relative; margin: 20px 34px 0; display: flex; justify-content: space-between; padding: 16px 14px 15px; border-radius: 26px; background: color-mix(in srgb, var(--deep) 58%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold2) 62%, transparent); }
+.tour .badges .b span[data-max] { display: inline-block; }
+.tour .badges .b { flex: 1; min-width: 0; color: #fff; font: 700 27px/1.25 var(--title); text-align: center; white-space: nowrap; }
+.tour .badges .c { margin: 0 auto 8px; width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #FFF9E2, var(--gold1) 38%, var(--gold2)); display: flex; align-items: center; justify-content: center; color: var(--brown); box-shadow: 0 4px 8px rgba(0,0,0,.25), inset 0 -3px 5px rgba(120,60,0,.22); }
+
+/* ---------- 小标题 ---------- */
+.tour .hd { display: flex; align-items: center; justify-content: center; gap: 20px; font: 400 62px/1.06 'Kit Brush', var(--title); letter-spacing: 3px; }
+.tour .hd svg { flex: none; }
+.tour .hd + .lead2, .tour .lead2 { text-align: center; font: 700 29px/1.45 var(--title); margin-top: 8px; }
+.tour .sec { position: relative; margin: 26px 34px 0; padding: 0; }
+.tour .sec > .hd { color: var(--on); text-shadow: 0 3px 8px color-mix(in srgb, var(--veil) 38%, transparent); margin-bottom: 16px; }
+.tour.desert .sec > .hd { text-shadow: 0 1px 0 rgba(255,255,255,.45); color: var(--deep); }
+.tour .sec > .lead2 { color: var(--soft); margin: -10px 0 20px; }
+
+/* 景点：装在面板里的拍立得 */
+.tour .panel { margin: 18px 30px 0; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--veil) 42%, transparent)); border-style: solid; color: var(--onpanel); }
+.tour.island .panel { border-width: 118px 46px 44px; border-image: url('art/panel_island.webp') 203 80 76 80 fill stretch; }
+.tour.festive .panel { border-width: 74px 50px 56px; border-image: url('art/panel_festive.webp') 138 94 106 94 fill stretch; }
+.tour.desert .panel { border-width: 50px 46px 38px; border-image: url('art/panel_desert.webp') 93 65 70 86 fill stretch; border-right-width: 35px; }
+.tour.desert .panel .in { margin-right: -19px; margin-bottom: -12px; }
+.tour.hill .panel { border-width: 78px 125px; border-image: url('art/panel_hill.webp') 140 225 140 225 fill stretch; }
+.tour.hill .panel .in { margin: -38px -88px -22px; }
+.tour .panel .in { margin: 0 -8px; }
+.tour.island .panel .in { margin-top: -58px; }
+.tour.festive .panel .in { margin-top: -4px; }
+.tour .panel .lead2 { color: var(--onpanel); }
+.tour .spots { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 18px; margin-top: 16px; }
+.tour .pol { position: relative; background: #fff; padding: 12px 12px 10px; box-shadow: 0 6px 12px rgba(60,30,0,.28); }
+.tour .pol::before, .tour .pol::after { content: ''; position: absolute; inset: 0; background: #FBFAF7; z-index: -1; box-shadow: 0 4px 9px rgba(60,30,0,.2); }
+.tour .pol { isolation: isolate; }
+.tour .pol::before { transform: rotate(2.6deg) translate(5px, 4px); }
+.tour .pol::after { transform: rotate(-2.2deg) translate(-4px, 5px); background: #F4F1EA; }
+.tour .pol .bd { position: relative; background: #fff; margin: -12px -12px -10px; padding: 12px 12px 8px; }
+.tour .pol .ph { width: 100%; }
+.tour .pol .t { font: 400 40px/1.1 'Kit Brush', var(--title); color: var(--hot); text-align: center; margin-top: 5px; white-space: nowrap; }
+.tour .pol .d { font: 500 24px/1.35 var(--body); color: #55606b; text-align: center; margin-top: 2px; }
+
+/* 三张卡：住、吃、玩 */
+.tour .cards { display: flex; gap: 20px; margin-top: 52px; }
+.tour .cd { position: relative; flex: 1; min-width: 0; background: var(--card); border-radius: 28px; padding: 34px 16px 16px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cardline) 85%, transparent), 0 12px 18px color-mix(in srgb, var(--veil) 34%, transparent); text-align: center; color: var(--ink); }
+.tour .cd .pin { position: absolute; left: 50%; top: -46px; width: 52px; transform: translateX(-50%) rotate(14deg); filter: drop-shadow(-6px 9px 5px rgba(0,0,0,.3)); }
+.tour .cd .tt { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; } .tour .cd .ico { color: var(--deep); flex: none; }
+.tour .cd.bare { display: flex; flex-direction: column; justify-content: center; }
+.tour .cd .t { font: 400 48px/1.12 'Kit Brush', var(--title); color: var(--deep); white-space: nowrap; }
+.tour .cd .d { font: 500 25px/1.42 var(--body); color: var(--ink2); min-height: 36px; margin-top: 4px; }
+.tour .cd .ph { height: 184px; border-radius: 18px; margin-top: 10px; } .tour .cards.n2 .cd .ph { height: 268px; }
+
+/* 白底内容卡 */
+.tour .box { background: var(--card); color: var(--ink); border-radius: 28px; padding: 30px 34px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cardline) 85%, transparent), 0 12px 18px color-mix(in srgb, var(--veil) 30%, transparent); }
+.tour .pts .p { display: flex; gap: 20px; align-items: flex-start; padding: 15px 0; border-top: 2px dashed var(--cardline); }
+.tour .pts .p:first-child { border-top: 0; padding-top: 2px; } .tour .pts .p:last-child { padding-bottom: 2px; }
+.tour .pts .n { flex: none; font: 400 41px/1.1 'Kit Brush', var(--title); color: var(--hot); min-width: 176px; }
+.tour .pts .x { flex: 1; font: 500 28px/1.5 var(--body); padding-top: 3px; }
+.tour .hi { color: var(--hot); font-weight: 800; }
+.tour .days .dy { position: relative; display: flex; gap: 22px; align-items: center; padding: 16px 0 16px 0; border-top: 2px dashed var(--cardline); }
+.tour .days .dy:first-child { border-top: 0; padding-top: 0; } .tour .days .dy:last-child { padding-bottom: 0; }
+.tour .days .k { flex: none; width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #FFF9E2, var(--gold1) 40%, var(--gold2)); color: var(--brown); display: flex; flex-direction: column; align-items: center; justify-content: center; font: 900 36px/1 var(--title); box-shadow: inset 0 -3px 6px rgba(120,60,0,.2); }
+.tour .days .k small { font: 700 19px/1.2 var(--body); }
+.tour .days .c { flex: 1; min-width: 0; }
+.tour .days .c b { font: 900 35px/1.25 var(--title); color: var(--deep); display: block; }
+.tour .days .c p { margin: 4px 0 0; font: 500 26px/1.45 var(--body); color: var(--ink2); }
+.tour .days .ph { flex: none; width: 214px; height: 140px; border-radius: 14px; }
+.tour .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 38px; }
+.tour .cols .c + .c { border-left: 2px dashed var(--cardline); padding-left: 38px; }
+.tour .cols h3 { margin: 0 0 8px; font: 400 46px/1.15 'Kit Brush', var(--title); color: var(--deep); display: flex; align-items: center; gap: 12px; }
+.tour .cols ul { margin: 0; padding: 0; list-style: none; } .tour .cols li { font: 500 27px/1.42 var(--body); padding: 6px 0 6px 34px; position: relative; }
+.tour .cols li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 14px; height: 14px; border-radius: 3px; background: var(--gold2); transform: rotate(45deg); }
+.tour .cols .no li::before { background: none; width: 17px; height: 3px; top: 25px; background: var(--ink2); transform: none; border-radius: 2px; }
+
+/* 一天一张大卡：字在左，照片在右，都从顶上开始 */
+.tour .day { position: relative; display: grid; grid-template-columns: 1fr 404px; gap: 14px 22px; background: var(--card); color: var(--ink); border-radius: 28px; padding: 20px; margin-top: 20px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cardline) 85%, transparent), 0 12px 18px color-mix(in srgb, var(--veil) 30%, transparent); }
+.tour .day.no { grid-template-columns: 1fr; }
+.tour .hd + .day, .tour .lead2 + .day { margin-top: 0; }
+.tour .day .dl { min-width: 0; }
+.tour .day .dhd { display: flex; align-items: center; gap: 20px; }
+.tour .day .k { flex: none; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #FFF9E2, var(--gold1) 40%, var(--gold2)); color: var(--brown); display: flex; align-items: center; justify-content: center; font: 900 38px/1 var(--title); box-shadow: inset 0 -3px 6px rgba(120,60,0,.2); }
+.tour .day .dt { font: 400 48px/1.14 'Kit Brush', var(--title); color: var(--deep); }
+.tour .day .dd { margin: 2px 0 0; font: 500 25px/1.42 var(--body); color: var(--ink2); }
+.tour .day .dp { min-height: 214px; } .tour .day .dp .ph { height: 100%; border-radius: 18px; }
+.tour .day .it { display: grid; grid-template-columns: minmax(92px, max-content) 1fr; gap: 9px 20px; margin-top: 12px; } .tour .day .it.plain { grid-template-columns: 1fr; padding-left: 112px; }
+.tour .day .it u { text-decoration: none; font: 700 28px/1.42 var(--title); color: var(--hot); text-align: right; white-space: nowrap; } .tour .day .it b { font: 700 29px/1.38 var(--body); } .tour .day .it small { display: block; font: 500 24px/1.42 var(--body); color: var(--ink2); }
+.tour .day .kv { grid-column: 1 / -1; padding: 11px 18px; border-radius: 16px; background: var(--tint); display: flex; flex-wrap: wrap; gap: 6px 30px; font: 500 26px/1.4 var(--body); } .tour .day .kv > span { display: flex; align-items: center; } .tour .day .kv svg { margin-right: 9px; flex: none; } .tour .day .kv em { font-style: normal; font-weight: 800; color: var(--deep); margin-right: 10px; white-space: nowrap; }
+.tour .days.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; } .tour .days.two .dy:nth-child(2) { border-top: 0; padding-top: 0; } .tour .days.two .dy:nth-last-child(2):nth-child(odd) { padding-bottom: 0; } .tour .days.two .dy:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* 价格表 */
+.tour .fees .fr { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; border-top: 2px dashed var(--cardline); } .tour .fees .fr:first-child { border-top: 0; padding-top: 0; } .tour .fees .fr:last-child { padding-bottom: 0; }
+.tour .fees b { font: 900 34px/1.3 var(--title); color: var(--deep); } .tour .fees small { display: block; font: 500 25px/1.45 var(--body); color: var(--ink2); }
+.tour .fees .am { white-space: nowrap; font: 900 52px/1 var(--title); color: var(--hot); } .tour .fees .am i { font: 700 27px/1 var(--body); color: var(--ink2); margin-left: 8px; }
+.tour .pts .no1 { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--gold2); color: var(--brown); font: 900 25px/40px var(--title); text-align: center; }
+/* 斜切照片条 */
+.tour .slant { display: flex; margin: 0 -34px; padding: 0 14px; gap: 0; }
+.tour .slant .s { position: relative; flex: 1; height: 204px; margin: 0 -13px; }
+.tour .slant .ph { position: absolute; inset: 0; clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%); }
+.tour .slant .t { position: absolute; left: 4%; bottom: 7px; font: 400 28px/1.1 'Kit Brush', var(--title); color: #fff; background: color-mix(in srgb, var(--veil) 66%, transparent); padding: 4px 12px 5px; border-radius: 8px; }
+
+/* 礼包 */
+.tour .bag { position: relative; padding-top: 48px; margin-top: 62px; }
+.tour .bag .rb { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); height: 72px; border-style: solid; border-width: 0 40px; border-image: url('art/capsule.webp') 0 170 0 170 fill stretch; display: flex; align-items: center; gap: 12px; color: var(--brown); font: 400 44px/1 'Kit Brush', var(--title); white-space: nowrap; padding-bottom: 3px; filter: drop-shadow(0 5px 7px rgba(0,0,0,.28)); }
+.tour .bag ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; } .tour .bag li { display: flex; gap: 12px; align-items: flex-start; font: 500 28px/1.4 var(--body); } .tour .bag li svg { flex: none; color: var(--hot); margin-top: 5px; }
+
+/* 登机牌 */
+.tour .tk { position: relative; display: flex; border-radius: 26px; color: var(--ink); filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--veil) 38%, transparent)); }
+.tour .tk .st { flex: none; width: 168px; background: linear-gradient(165deg, var(--gold1), var(--gold2)); border-radius: 26px 0 0 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--brown); font: 400 48px/1.1 'Kit Brush', var(--title); text-align: center; -webkit-mask: radial-gradient(circle 17px at 100% 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 17px at 100% 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
+.tour .tk .mn { flex: 1; background: var(--card); border-radius: 0 26px 26px 0; padding: 10px 34px 12px 30px; border-left: 3px dashed color-mix(in srgb, var(--ink2) 34%, transparent); -webkit-mask: radial-gradient(circle 17px at 0 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 17px at 0 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat; }
+.tour .tk .lg { display: grid; grid-template-columns: 84px 1fr 1.25fr 1fr; align-items: center; padding: 9px 0; }
+.tour .tk .lg + .lg { border-top: 2px dashed var(--cardline); }
+.tour .tk .way { font: 400 37px/1.1 'Kit Brush', var(--title); color: var(--hot); }
+.tour .tk .way small { display: block; font: 500 22px/1.3 var(--body); color: var(--ink2); margin-top: 3px; }
+.tour .tk .ct { text-align: center; } .tour .tk .ct b { display: block; font: 700 31px/1.2 var(--title); color: var(--ink2); } .tour .tk .ct u { text-decoration: none; display: block; font: 900 55px/1.12 var(--title); color: var(--deep); letter-spacing: -.5px; }
+.tour .tk .ln { position: relative; height: 84px; text-align: center; font: 500 23px/1 var(--body); color: var(--ink2); }
+.tour .tk .ln i { position: absolute; left: 10px; right: 10px; top: 52px; border-top: 3px dotted color-mix(in srgb, var(--ink2) 60%, transparent); }
+.tour .tk .ln i::before, .tour .tk .ln i::after { content: ''; position: absolute; top: -8px; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--gold2); background: var(--card); } .tour .tk .ln i::before { left: -12px; } .tour .tk .ln i::after { right: -12px; }
+.tour .tk .ln svg { position: absolute; left: 50%; top: 52px; transform: translate(-50%, -50%) rotate(45deg); color: var(--hot); background: var(--card); padding: 0 1px; }
+.tour .tk .ln em { font-style: normal; position: absolute; left: 0; right: 0; top: 2px; }
+.tour .tk .nt { font: 500 22px/1.4 var(--body); color: var(--ink2); border-top: 2px dashed var(--cardline); padding-top: 10px; }
+
+/* ---------- 页脚 ---------- */
+.tour .end { position: relative; margin-top: 26px; text-align: center; padding: 0 40px; }
+.tour .end .sl { display: flex; align-items: center; justify-content: center; gap: 20px; font: 400 52px/1.1 'Kit Brush', var(--title); letter-spacing: 4px; margin-bottom: 10px; text-shadow: 0 3px 8px color-mix(in srgb, var(--veil) 30%, transparent); }
+.tour.desert .end .sl { text-shadow: none; }
+.tour .end .co { font: 900 34px/1.4 var(--title); }
+.tour .end .co small { display: block; font: 500 26px/1.5 var(--body); }
+.tour .end .fn { font: 500 22px/1.5 var(--body); color: white; background: var(--deep); border-radius: 12px; padding: 8px 16px; margin-top: 8px; text-wrap: balance; }
+.tour .fa { position: relative; display: block; width: 1080px; height: auto; margin-top: 4px; }
+.tour.festive .fa { margin-top: -6px; } .tour.desert .fa { margin-top: -18px; }
+.tour .slot { border: 2px dashed currentColor; border-radius: 8px; padding: 2px 10px; opacity: .8; font-size: 26px; }
+/* 朋友圈版：一屏，3:4 */
+.tour.one { height: 1440px; }
+.tour .st1 { z-index: 3; }
+.tour.one .st1 { width: 180px; height: 180px; } .tour.one .st1 .tx { font-size: 49px; }
+.tour.one .hero { height: 1080px; }
+.tour.one .bar { top: 24px; }
+.tour.one .ttl { top: 90px; }
+.tour .mini { position: relative; display: flex; gap: 14px; margin: 18px 34px 0; }
+.tour .mp { flex: 1; min-width: 0; background: #fff; border-radius: 14px; padding: 7px 7px 6px; box-shadow: 0 7px 12px color-mix(in srgb, var(--veil) 36%, transparent); }
+.tour .mp .ph { height: 132px; border-radius: 9px; }
+.tour .mp .t { font: 400 34px/1.16 'Kit Brush', var(--title); color: var(--hot); text-align: center; margin-top: 4px; white-space: nowrap; }
+.tour.one .end { margin-top: 14px; padding: 0 34px; }
+.tour.one .end .co { font-size: 28px; } .tour.one .end .co small { display: inline; font-size: 23px; margin-left: 14px; }
+.tour.one .end .fn { font-size: 20px; line-height: 1.4; margin-top: 4px; }
+/* 各套颜色自己的小调整 */
+.tour.festive .vt { height: 300px; background: linear-gradient(180deg, color-mix(in srgb, #1A0306 78%, transparent), color-mix(in srgb, #1A0306 30%, transparent) 40%, transparent); }
+.tour.desert .vt { height: 260px; background: linear-gradient(180deg, rgba(16, 20, 34, .62), rgba(16, 20, 34, .3) 46%, transparent); }
+.tour.island .hero > .ph { filter: saturate(1.2) brightness(1.07) contrast(1.03); }
+.tour.desert .badges { background: color-mix(in srgb, var(--deep) 86%, transparent); }

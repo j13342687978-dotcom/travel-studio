@@ -1,0 +1,17 @@
+#!/bin/bash
+# 旅游视频和海报工具的入口。用法：bash .agents/kit/kit <命令> …，不带命令会列出全部
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+py="$here/.venv/bin/python"
+if [ ! -x "$py" ]; then
+  echo "✗ 工具还没装好"
+  echo "→ 先运行：bash .agents/kit/setup（要联网，在沙盒外运行）"
+  exit 3
+fi
+export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$here"
+cd "$here/../.." || exit 1
+# 出片、下载时别让电脑睡着；在沙盒里没有这个权限，就不管它
+case "${1:-}" in
+  render|voice|voices|fetch-voice)
+    if [ -z "${CODEX_SANDBOX:-}" ] && command -v caffeinate >/dev/null 2>&1; then exec caffeinate -i "$py" -m travelkit "$@"; fi ;;
+esac
+exec "$py" -m travelkit "$@"

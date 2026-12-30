@@ -1,0 +1,7 @@
+{
+ "说明": "四套起步配色，默认使用「晴空」。定了自己的颜色，写进 品牌/品牌.json 的 colors，会盖掉这里的值。",
+ "晴空": {"bg": "#EFF7FC", "card": "#FFFFFF", "ink": "#1A2935", "ink2": "#546879", "primary": "#0B7BBD", "onPrimary": "#FFFFFF", "accent": "#EE5D8B", "onAccent": "#FFFFFF", "tint": "#E1F0FA", "line": "#C6E0F0", "dark": "#0B2A3F", "alert": "#B92C58", "veil": "#2F9FD6", "low": "#2B82B4", "pale": "#FFDCEB"},
+ "海岸": {"bg": "#F3F7F6", "card": "#FFFFFF", "ink": "#12303A", "ink2": "#4F6A74", "primary": "#0E5A6B", "onPrimary": "#FFFFFF", "accent": "#E8743B", "onAccent": "#FFFFFF", "tint": "#DDEBEB", "line": "#C5D8DB", "dark": "#0A232C", "alert": "#C0392B", "veil": "#2A8CA0", "low": "#10586A", "pale": "#FFE1CC"},
+ "手记": {"bg": "#FAF5EC", "card": "#FFFDF8", "ink": "#3A2A20", "ink2": "#7A6555", "primary": "#9C3A29", "onPrimary": "#FFF9F0", "accent": "#B8781A", "onAccent": "#FFFFFF", "tint": "#F2E5D2", "line": "#DFCDB3", "dark": "#2B1D16", "alert": "#B3261E", "veil": "#9A6A48", "low": "#6B4029", "pale": "#FFE9C9"},
+ "夜航": {"bg": "#0F1726", "card": "#18243A", "ink": "#F2F5FA", "ink2": "#AAB8CE", "primary": "#F0B34A", "onPrimary": "#1B1406", "accent": "#5FB3D9", "onAccent": "#08202C", "tint": "#22314D", "line": "#33466A", "dark": "#0A101B", "alert": "#FF7A66", "veil": "#1D3768", "low": "#0F1F40", "pale": "#FFE2A6"}
+}

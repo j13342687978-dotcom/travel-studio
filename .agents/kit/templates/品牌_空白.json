@@ -1,0 +1,16 @@
+{
+ "说明": "可选的个人风格。name 填昵称，不署名就留空。",
+ "name": "",
+ "slogan": "",
+ "logo": "",
+ "logoOnDark": "",
+ "theme": "晴空",
+ "colors": {},
+ "titleFont": "serif",
+ "speaker": "",
+ "loudness": {
+  "voice": -17,
+  "music": -20
+ },
+ "banned": []
+}

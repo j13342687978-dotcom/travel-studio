@@ -1,0 +1,33 @@
+{
+ "说明": "示例。八条实拍＋合成配乐，换镜头踩着拍子。",
+ "template": "mix",
+ "kicker": "周末去哪儿",
+ "title": ["在香港走一天", "从海边到夜景"],
+ "column": "城市散步",
+ "music": {"file": "示例/素材/示例配乐.m4a"},
+ "brand": {"name": "示例旅行"},
+ "cover": {"scene": 2, "en": ["HONG KONG"]},
+ "scenes": [
+  {"media": "示例/素材/海湾.mp4", "in": 0.5},
+  {"media": "示例/素材/小镇_HDR.mov", "in": 1.0, "place": "赤柱", "note": "海边的小镇，慢慢走"},
+  {
+   "media": "示例/素材/渔村.mp4",
+   "in": 0.6,
+   "look": {"brightness": -0.06, "contrast": 1.05},
+   "place": "鲤鱼门",
+   "note": "渔船就停在家门口"
+  },
+  {"media": "示例/素材/渡轮.mp4", "in": 2.0, "text": "下午，坐船过海"},
+  {"media": "示例/素材/日落.mp4", "in": 0.1, "place": "乌溪沙", "placePos": "top", "note": "看一次完整的日落"},
+  {"media": "示例/素材/大桥.mp4", "in": 2.0, "place": "青马大桥", "placePos": "top", "note": "天快黑的时候来"},
+  {"media": "示例/素材/车流.mp4", "in": 1.2, "text": "等天黑，等**灯亮**"},
+  {
+   "end": true,
+   "media": "示例/素材/夜景.mp4",
+   "in": 0.6,
+   "lines": ["下一站", "想去哪里？"],
+   "cta": "评论区告诉我们",
+   "source": "画面：Bert Brothers、Smaty SHI，CC BY 3.0，来自维基共享，有裁切和调色"
+  }
+ ]
+}

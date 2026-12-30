@@ -1,0 +1,8 @@
+/* 行高写死：同一个字体文件在 Mac 和 Windows 上默认行高不一样，不写死两边排出来会差几像素 */
+@font-face { font-family: 'Kit Serif'; src: url('fonts/NotoSerifSC-VF.ttf') format('truetype'); font-weight: 200 900; ascent-override: 115.1%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Kit Sans'; src: url('fonts/NotoSansSC-VF.ttf') format('truetype'); font-weight: 100 900; ascent-override: 116%; descent-override: 28.8%; line-gap-override: 0%; }
+/* 毛笔字、手写字，海报标题用。只收了 6,763 个常用汉字，缺的字会自动换成宋体；英文字母也交给宋体，毛笔的花体看不清 */
+@font-face { font-family: 'Kit Brush'; src: url('fonts/MaShanZheng-Regular.ttf') format('truetype'); ascent-override: 88%; descent-override: 12%; line-gap-override: 0%; unicode-range: U+0020-0040, U+005B-0060, U+007B-00BF, U+2000-206F, U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+/* 英文点缀用：大写的衬线标题和利落的小字。只给英文、数字用，中文照样走思源 */
+@font-face { font-family: 'Kit Latin Serif'; src: url('fonts/PlayfairDisplay-VF.ttf') format('truetype'); font-weight: 400 900; ascent-override: 108.2%; descent-override: 25.1%; line-gap-override: 0%; unicode-range: U+0020-024F, U+2013-2026; }
+@font-face { font-family: 'Kit Latin Sans'; src: url('fonts/Montserrat-VF.ttf') format('truetype'); font-weight: 100 900; ascent-override: 96.8%; descent-override: 25.1%; line-gap-override: 0%; unicode-range: U+0020-024F, U+2013-2026; }

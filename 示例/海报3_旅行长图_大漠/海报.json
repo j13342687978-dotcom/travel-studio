@@ -1,0 +1,93 @@
+{
+ "说明": "排版示例，行程和数字均为虚构。素材来源见对应目录的 CSV。",
+ "template": "tour",
+ "data": {
+  "look": "大漠",
+  "photo": "示例/素材/大漠/主图_月牙泉夕照.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "titleArt": "示例/素材/大漠/标题.webp",
+  "title": [
+   "大漠敦煌"
+  ],
+  "kicker": "风吹沙响 月照千年",
+  "route": [
+   "兰州进 敦煌出",
+   "8 天 7 晚"
+  ],
+  "sections": [
+   {
+    "type": "spots",
+    "head": "一路看什么",
+    "photos": [
+     {
+      "photo": "示例/素材/大漠/莫高窟.jpg",
+      "t": "莫高窟",
+      "focus": [
+       0.5,
+       0.35
+      ]
+     },
+     {
+      "photo": "示例/素材/大漠/鸣沙山.jpg",
+      "t": "鸣沙山",
+      "focus": [
+       0.7,
+       0.5
+      ]
+     },
+     {
+      "photo": "示例/素材/大漠/张掖丹霞.jpg",
+      "t": "张掖丹霞"
+     },
+     {
+      "photo": "示例/素材/大漠/嘉峪关.jpg",
+      "t": "嘉峪关",
+      "focus": [
+       0.5,
+       0.2
+      ]
+     },
+     {
+      "photo": "示例/素材/大漠/玉门关.jpg",
+      "t": "玉门关"
+     },
+     {
+      "photo": "示例/素材/大漠/茶卡盐湖.jpg",
+      "t": "茶卡盐湖"
+     }
+    ]
+   },
+   {
+    "type": "strip",
+    "photos": [
+     {
+      "photo": "示例/素材/大漠/牛肉面.jpg",
+      "t": "牛肉面"
+     },
+     {
+      "photo": "示例/素材/大漠/示意_骆驼队.jpg",
+      "t": "骑骆驼看日落",
+      "focus": [
+       0.5,
+       1
+      ]
+     },
+     {
+      "photo": "示例/素材/大漠/示意_沙漠营地.jpg",
+      "t": "星空营地",
+      "focus": [
+       0.5,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "end": "山海之间 慢慢走过",
+  "source": "示例海报：线路、价格、航班都是编的。照片 Hiroki Ogawa、guan、Immanuel Giel、Jiaqian AirplaneFan（CC BY 3.0），AkakiBalanchivadze（CC BY 4.0），有裁切；主图用真照片经 AI 换成夕照，营地、驼队为 AI 示意图",
+  "sourceShort": "示例海报：线路、价格、航班都是编的。照片 Hiroki Ogawa、guan、Immanuel Giel（CC BY 3.0），有裁切；主图用真照片经 AI 换成夕照"
+ }
+}

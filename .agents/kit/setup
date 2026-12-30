@@ -1,0 +1,81 @@
+#!/bin/bash
+# 装工具：FFmpeg、uv、Chrome、Python 库、配音模型。可以反复跑，装过的会跳过。
+# 用法：bash .agents/kit/setup [--cn] [--no-voice]
+#   --cn         在内地网络下用，Python 库走清华镜像，模型走魔搭
+#   --no-voice   不装本机 AI 配音，省 5 GB 左右
+set -u
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cn=0; voice=1
+for a in "$@"; do
+  case "$a" in
+    --cn) cn=1 ;;
+    --no-voice) voice=0 ;;
+    *) echo "✗ 不认识 ${a} 这个写法，只有 --cn 和 --no-voice"; exit 2 ;;
+  esac
+done
+
+if [ -n "${CODEX_SANDBOX:-}" ]; then
+  echo "✗ 安装要联网，还要写工具文件夹，在 Codex 的沙盒里做不了"
+  echo "→ 请申请「在沙盒外运行」同一条命令"
+  exit 4
+fi
+if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
+  echo "✗ 这套安装只给苹果芯片的 Mac（M1 以上）用"; exit 2
+fi
+
+# 从头到尾的输出都留一份，装到一半断了也有东西可查
+if [ -z "${KIT_LOGGING:-}" ]; then
+  log="$here/../../安装记录.txt"
+  KIT_LOGGING=1 bash "$here/setup" "$@" 2>&1 | tee "$log"
+  code=${PIPESTATUS[0]}
+  if [ "$code" != 0 ]; then echo; echo "没装完。查看根目录的「安装记录.txt」。"; fi
+  exit "$code"
+fi
+# 装的时候别让电脑睡着
+if command -v caffeinate >/dev/null 2>&1; then caffeinate -i -w $$ >/dev/null 2>&1 & fi
+
+case ":$PATH:" in *":/opt/homebrew/bin:"*) ;; *) PATH="/opt/homebrew/bin:$PATH" ;; esac
+export PATH HOMEBREW_NO_ASK=1 HOMEBREW_NO_ENV_HINTS=1
+if ! command -v brew >/dev/null 2>&1; then
+  echo "✗ 还没装 Homebrew"
+  echo "→ 打开 https://github.com/Homebrew/brew/releases/latest ，下载 Homebrew.pkg，双击安装，然后再跑一次"
+  exit 3
+fi
+if [ "$cn" = 1 ]; then
+  export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
+  export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles"
+  export HOMEBREW_NO_AUTO_UPDATE=1  # 不然安装前会先去 GitHub 更新自己，在内地会卡很久
+fi
+
+need=()
+# 有 FFmpeg 但编不了 H.264（以后的普通版可能会去掉），就装全功能版
+if ! command -v ffmpeg >/dev/null 2>&1; then need+=(ffmpeg)
+elif ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then need+=(ffmpeg-full); fi
+command -v uv >/dev/null 2>&1 || need+=(uv)
+[ "$cn" = 1 ] && { [ -x /opt/homebrew/bin/python3.12 ] || need+=(python@3.12); }
+if [ "${#need[@]}" -gt 0 ]; then
+  echo "装 ${need[*]}……"
+  brew install "${need[@]}" || { echo "✗ Homebrew 没装成功，看上面几行"; exit 1; }
+fi
+if [ ! -d "/Applications/Google Chrome.app" ] && [ ! -d "$HOME/Applications/Google Chrome.app" ]; then
+  echo "装 Google Chrome……"
+  brew install --cask google-chrome || echo "⚠ Chrome 没装上，去官网下载，拖进「应用程序」"
+fi
+
+echo "装 Python 库……"
+cd "$here" || exit 1
+if [ "$cn" = 1 ]; then
+  [ -x .venv/bin/python ] || uv venv --python /opt/homebrew/bin/python3.12 .venv || exit 1
+  list="requirements.txt"
+  if [ "$voice" = 0 ]; then list=".base.txt"; uv export --frozen --no-emit-project --format requirements-txt -o "$list" -q || exit 1; fi
+  uv pip sync --python .venv/bin/python --index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple "$list" || { echo "✗ Python 库没装成功"; exit 1; }
+else
+  if [ "$voice" = 1 ]; then uv sync --frozen --extra voice; else uv sync --frozen; fi || { echo "✗ Python 库没装成功。在内地的话加 --cn 再跑"; exit 1; }
+fi
+
+if [ "$voice" = 1 ]; then
+  flag=""; [ "$cn" = 1 ] && flag=" --cn"
+  bash "$here/kit" fetch-voice $flag || echo "⚠ 配音模型没下好，不影响剪片和做海报，晚点再跑：bash .agents/kit/kit fetch-voice$flag"
+fi
+echo
+bash "$here/kit" doctor

@@ -1,0 +1,80 @@
+/* 信息卡的样子，视频和海报共用。颜色都从 品牌.json 来。 */
+.w { white-space: nowrap; }
+.card { position: absolute; left: 60px; right: 60px; --k: 1; --n: 1; font-size: calc(var(--k) * 36px); color: var(--ink); }
+.card .hi { color: var(--accent-text); }
+.row { position: relative; }
+
+/* 几种走法比一比 */
+.ways { display: grid; border-radius: 20px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 2px var(--line); }
+.ways .row { display: grid; align-items: center; padding: 0 .5em; min-height: var(--row, 2.5em); }
+.ways .th { background: var(--primary); color: var(--on-primary); font-size: .8em; font-weight: 700; min-height: 2em; }
+.ways .row + .row:not(.th) { border-top: 2px solid var(--line); }
+.ways .bg { position: absolute; inset: 0; background: var(--tint); opacity: 0; }
+.ways span.c { position: relative; padding: .22em .3em; line-height: 1.25; text-align: center; font-weight: 600; text-wrap: balance; }
+.ways .th span.c:first-child, .ways span.c0 { text-align: left; font-weight: 800; }
+.ways .best { color: var(--accent-text); font-weight: 800; }
+
+/* 清单 */
+.list { display: grid; gap: .5em; }
+.list .row { display: grid; grid-template-columns: 1.7em 1fr; gap: .55em; align-items: start; padding: .5em .6em; background: var(--card); border-radius: 18px; box-shadow: 0 0 0 2px var(--line); }
+.list .n { font-size: 1.3em; line-height: 1.1; font-weight: 900; color: var(--accent-big); font-family: var(--title); text-align: center; }
+.list .t { font-weight: 800; font-size: 1.08em; line-height: 1.3; }
+.list .d { color: var(--ink-2); font-size: .86em; line-height: 1.4; margin-top: .1em; }
+
+/* 花费 */
+.price { display: grid; grid-template-columns: fit-content(6.4em) 1fr auto; gap: .42em .55em; }
+.price .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.price .name { font-weight: 700; line-height: 1.2; }
+.price .name small { display: block; margin-top: .15em; font-size: .68em; font-weight: 400; color: var(--ink-2); }
+.price .track { height: 1.15em; border-radius: 8px; background: var(--tint); overflow: hidden; }
+.price .bar { height: 100%; background: var(--primary); border-radius: 8px; transform-origin: 0 50%; }
+.price .amt { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.price .amt small { font-size: .7em; font-weight: 600; color: var(--ink-2); margin-left: .15em; }
+.price .total { margin-top: .25em; padding-top: .45em; border-top: 3px solid var(--line); grid-template-columns: 1fr auto; column-gap: .5em; }
+.price .total .name { font-size: 1.1em; font-weight: 800; }
+.price .total .amt { font-size: 1.9em; color: var(--accent-big); font-weight: 900; line-height: 1; }
+
+/* 开放时间 */
+.hours { display: grid; gap: .5em; }
+.hours .axis { position: relative; height: 1.1em; margin-left: 6.47em; font-size: .68em; color: var(--ink-2); font-weight: 600; }
+.hours .axis i { position: absolute; font-style: normal; white-space: nowrap; }
+.hours .row { display: grid; grid-template-columns: 4.4em 1fr; align-items: center; }
+.hours .name { font-weight: 800; line-height: 1.2; }
+.hours .track { position: relative; height: 1.75em; border-radius: 10px; background: var(--tint); }
+.hours .bar { position: absolute; top: 0; bottom: 0; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: .8em; font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.hours .bar.out { overflow: visible; }
+.hours .bar.out span { position: absolute; left: calc(100% + .4em); color: var(--ink); }
+.hours .bar.out.l span { left: auto; right: calc(100% + .4em); }
+.hours .last { position: absolute; top: 1.34em; bottom: -.22em; width: 7px; margin-left: -3.5px; background: var(--alert); border-radius: 4px; box-shadow: 0 0 0 4px var(--card); }
+.hours .tag { grid-column: 2; position: relative; height: 1.5em; margin-top: .12em; font-size: .74em; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.hours .tag > b { position: absolute; color: var(--alert); font-weight: 800; }
+.hours .tag i { position: absolute; font-style: normal; color: var(--ink-2); }
+
+/* 数字 */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6em; }
+.facts .row { background: var(--card); border-radius: 20px; box-shadow: 0 0 0 2px var(--line); padding: .5em .7em .6em; }
+.facts .num { font-family: var(--title); font-weight: 900; font-size: calc(2.3em * var(--n)); line-height: 1.15; color: var(--primary); white-space: nowrap; }
+.facts .num small { font-family: var(--body); font-size: calc(.42em / var(--n)); font-weight: 700; margin-left: .15em; color: var(--ink-2); }
+.facts .t { font-weight: 600; font-size: .92em; line-height: 1.35; }
+
+/* 一天的安排 */
+.day { position: relative; display: grid; gap: .55em; }
+.day .rail { position: absolute; left: 4.05em; top: .9em; bottom: .9em; width: 5px; background: var(--line); }
+.day .rail b { position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0; }
+.day .row { display: grid; grid-template-columns: 3.3em 1.5em 1fr; align-items: start; }
+.day .time { font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.5; text-align: right; }
+.day .pin { justify-self: center; margin-top: .42em; width: .72em; height: .72em; border-radius: 50%; background: var(--bg); border: 6px solid var(--accent); position: relative; }
+.day .t { font-weight: 800; line-height: 1.35; font-size: 1.05em; }
+.day .d { color: var(--ink-2); font-size: .84em; line-height: 1.4; }
+
+/* 路线：点、线、地名、怎么走。只画示意，不画边界和海岸线 */
+.route { position: relative; }
+.route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.route .stop { position: absolute; }
+.route .stop b { display: block; font-weight: 800; line-height: 1.25; }
+.route .stop i { display: block; font-style: normal; font-size: .78em; color: var(--ink-2); line-height: 1.35; }
+.route .by { position: absolute; font-size: .72em; font-weight: 700; color: var(--accent-text); line-height: 1.25; text-align: center; }
+.route .by span { display: inline-block; padding: .22em .6em .28em; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 3px var(--accent); }
+.route .by .w { display: inline; padding: 0; background: none; box-shadow: none; }
+.route .hint { position: absolute; right: 0; bottom: 0; font-size: max(.64em, 22px); color: var(--ink-2); }
+

@@ -1,0 +1,33 @@
+{
+ "说明": "示例。六张照片慢慢推，叠化接起来。",
+ "template": "photo",
+ "kicker": "相册",
+ "title": ["香港的白天", "和晚上"],
+ "column": "城市散步",
+ "music": {"file": "示例/素材/示例配乐.m4a", "in": 16.77},
+ "brand": {"name": "示例旅行"},
+ "cover": {"scene": 4, "en": ["HONG KONG"], "kicker": ""},
+ "scenes": [
+  {"media": "示例/素材/海湾.jpg", "focus": [0.58, 0.5], "move": "in"},
+  {"media": "示例/素材/渔村.jpg", "focus": [0.45, 0.5], "place": "鲤鱼门", "note": "一早的水面很静", "move": "right"},
+  {"media": "示例/素材/渡轮.jpg", "focus": [0.46, 0.55], "text": "下午四点，海面是金色的", "move": "in"},
+  {"media": "示例/素材/日落.jpg", "focus": [0.42, 0.5], "place": "乌溪沙", "placePos": "top", "move": "left"},
+  {
+   "media": "示例/素材/大桥.jpg",
+   "focus": [0.52, 0.5],
+   "place": "青马大桥",
+   "placePos": "top",
+   "note": "灯亮得比天黑早一点",
+   "move": "in"
+  },
+  {"media": "示例/素材/国金夜景.jpg", "focus": [0.42, 0.5], "text": "慢慢看，不赶时间", "move": "out"},
+  {
+   "end": true,
+   "media": "示例/素材/夜景.mp4",
+   "in": 0.8,
+   "lines": ["你拍过最喜欢的", "夜景在哪？"],
+   "cta": "评论区晒一张",
+   "source": "画面：Bert Brothers、Smaty SHI，CC BY 3.0，来自维基共享，有裁切和调色"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "说明": "节日活动：一张好照片，字越少越好。size 写 9:16 或 3:4；layout 写 top、bottom，或者 vertical（竖排大字，标题 6 个字以内）；竖排不画英文，把 en 那行删掉；要放二维码写 \"qr\": true。",
+ "template": "festival",
+ "size": "9:16",
+ "data": {
+  "photo": "【主图文件名】",
+  "focus": [0.5, 0.5],
+  "layout": "top",
+  "en": ["【英文大写】"],
+  "title": ["【节日名】"],
+  "date": "【日期】",
+  "lines": ["【一句祝福】"]
+ }
+}

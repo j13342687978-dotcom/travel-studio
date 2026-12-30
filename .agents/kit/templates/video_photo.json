@@ -1,0 +1,47 @@
+{
+ "说明": "照片短片：照片慢慢推，叠化接起来，18 到 35 秒。move 可以写 in、out、left、right、up、down、none。",
+ "template": "photo",
+ "kicker": "【小标题】",
+ "title": [
+  "【去哪儿】",
+  "【看点是什么】"
+ ],
+ "scenes": [
+  {
+   "media": "【最好看的一张】",
+   "move": "in"
+  },
+  {
+   "media": "【第 2 张】",
+   "place": "【地名】",
+   "move": "left"
+  },
+  {
+   "media": "【第 3 张】",
+   "text": "【一句话】",
+   "move": "in"
+  },
+  {
+   "media": "【第 4 张】",
+   "place": "【地名】",
+   "move": "right"
+  },
+  {
+   "media": "【第 5 张】",
+   "text": "【一句话】",
+   "move": "out"
+  },
+  {
+   "media": "【第 6 张】",
+   "place": "【地名】",
+   "move": "in"
+  },
+  {
+   "end": true,
+   "media": "【收尾的画面】",
+   "lines": [
+    "【收尾的一句话】"
+   ]
+  }
+ ]
+}
