@@ -319,8 +319,8 @@ def _tour(d: dict, c: Checker) -> None:
 
 def _note(d: dict, c: Checker) -> None:
     for v in d.get("covers") or []:
-        if v not in ("价格", "卖点"):
-            c.bad.append(f"covers 里的「{v}」不认识，小红书套图能写 价格、卖点")
+        if v not in ("路线", "亮点", "价格", "卖点"):
+            c.bad.append(f"covers 里的「{v}」不认识，小红书套图能写 路线、亮点")
     if d.get("prices"):
         c.items(d["prices"], {"name": TEXT, "amount": ANY, "unit": TEXT}, "prices ", ["amount"])
         if isinstance(d["prices"], list) and len(d["prices"]) > 2:

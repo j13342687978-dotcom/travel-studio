@@ -54,9 +54,18 @@ class PreferenceTests(unittest.TestCase):
         self.assertNotIn("edition", util.load_json(self.new("丙", "guide"))["data"])
         self.assertEqual(util.load_json(self.new("丁", "mix", "video"))["pace"], "slow")
         self.cmd("prefs", "forget", "版式", "--project", "甲")
-        self.assertEqual(util.load_json(self.new("戊"))["data"]["edition"], "画报")
+        self.assertEqual(util.load_json(self.new("戊", "social"))["data"]["edition"], "画报")
         self.cmd("prefs", "clear", *self.group)
         self.assertEqual(prefs.load(prefs.scope("相册", "周末"))["默认"], {})
+
+    def test_cover_preference(self):
+        self.new("甲")
+        self.cmd("prefs", "record", "套图封面", "双封面", "--project", "甲", "--always")
+        d = util.load_json(self.new("乙"))["data"]
+        self.assertEqual(d["covers"], ["路线", "亮点"])
+        self.assertEqual(len(d["points"]), 4)
+        self.cmd("prefs", "record", "版式", "画报", "--project", "甲", "--always")
+        self.assertNotIn("covers", util.load_json(self.new("丙"))["data"])
 
     def test_invalid(self):
         self.new("甲")

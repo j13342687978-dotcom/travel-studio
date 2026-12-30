@@ -11,7 +11,7 @@
 /* 罩色的颜色和深浅由 tone.js 照着照片量，这里写的是没有照片时的样子。左下这一条只管价格那一角，人还是亮的 */
 .note .veil.s { left: 0; top: 560px; bottom: 0; width: 60%; background: linear-gradient(0deg, color-mix(in srgb, var(--low) 66%, transparent), color-mix(in srgb, var(--low) 50%, transparent) 72%, transparent); -webkit-mask: linear-gradient(90deg, #000 36%, transparent); mask: linear-gradient(90deg, #000 36%, transparent); }
 .note.c2 .veil.t { height: 1000px; background: linear-gradient(180deg, color-mix(in srgb, var(--veil) 50%, transparent), color-mix(in srgb, var(--veil) 54%, transparent) 62%, transparent); }
-.note .ntt { font: 700 176px/1.14 var(--title); white-space: nowrap; width: max-content; letter-spacing: .01em; text-shadow: 0 2px 16px color-mix(in srgb, var(--low) 45%, transparent), 0 0 64px color-mix(in srgb, var(--low) 55%, transparent); }
+.note .ntt { font: 700 176px/1.14 var(--title); white-space: nowrap; width: max-content; letter-spacing: .01em; text-shadow: 0 2px 9px color-mix(in srgb, var(--low) 35%, transparent), 0 0 36px color-mix(in srgb, var(--low) 40%, transparent); }
 .note .nlogo { font: 700 34px/1 var(--title); letter-spacing: .1em; color: #fff; white-space: nowrap; }
 .note .nlogo img { display: block; height: 58px; max-width: 320px; object-fit: contain; }
 .note .nfine { font: 400 19px/1.5 var(--body); color: #fff; opacity: .94; text-shadow: 0 1px 5px color-mix(in srgb, var(--low) 75%, transparent), 0 0 18px color-mix(in srgb, var(--low) 60%, transparent); }
@@ -48,11 +48,11 @@
 .note.c2 .ntt { position: absolute; left: 50%; top: 116px; transform: translateX(-50%); }
 .note.c2 .rule { position: absolute; left: 50px; right: 50px; height: 2px; background: rgba(255, 255, 255, .92); }
 .note .nw3 { position: absolute; left: 50px; right: 50px; display: flex; justify-content: space-between; font: 600 24px/1.2 'Kit Latin Sans', var(--body); letter-spacing: .03em; }
-.note .npt { position: absolute; left: 50px; right: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 60px; }
+.note .npt { position: absolute; left: 50px; right: 50px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 46px 60px; }
 .note .npt .p:nth-child(even) { text-align: right; justify-self: end; }
 .note .npt h4 { display: inline-block; position: relative; font: 700 34px/1.2 var(--title); white-space: nowrap; margin-bottom: 10px; z-index: 0; }
 .note .npt h4::after { content: ''; position: absolute; left: -4px; right: -4px; bottom: -1px; height: 12px; border-radius: 6px; background: var(--hl); z-index: -1; }
-.note .npt p { font: 400 25px/1.36 var(--body); white-space: nowrap; text-shadow: 0 0 3px color-mix(in srgb, var(--low) 60%, transparent), 0 1px 12px color-mix(in srgb, var(--low) 85%, transparent); }
+.note .npt p { font: 500 26px/1.36 var(--body); white-space: nowrap; text-shadow: 0 0 3px color-mix(in srgb, var(--low) 60%, transparent), 0 1px 12px color-mix(in srgb, var(--low) 85%, transparent); }
 .note .nol { position: absolute; }
 .note .nbig { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); font: 700 180px/1 'Kit Latin Sans', var(--body); letter-spacing: .02em; white-space: nowrap; width: max-content; color: #000; filter: url(#nol); opacity: .95; }
 .note .nfine.mid { position: absolute; left: 40px; right: 40px; bottom: 18px; text-align: center; }
@@ -100,7 +100,7 @@
 .note.day .tx { text-align: right; }
 .note.day h3 { display: flex; justify-content: flex-end; align-items: flex-start; gap: 10px; font: 700 33px/1.36 var(--title); }
 .note.day .tick { flex: none; width: 42px; height: 42px; color: var(--ac); margin-top: 1px; }
-.note.day .tx p { font: 400 22px/1.62 var(--body); margin-top: 8px; color: #28303A; }
+.note.day .tx p { font: 400 24px/1.52 var(--body); margin-top: 8px; color: #28303A; }
 /* 页脚：底下亮就用深色字、垫一层白，底下暗就用白字、垫一层深色 */
 .note.day .ft { position: absolute; z-index: 1; left: 40px; right: 40px; bottom: 20px; text-align: center; color: #fff; text-shadow: 0 1px 12px rgba(20, 50, 70, .6); }
 .note.day .ft::before { content: ''; position: absolute; z-index: -1; inset: -90px -40px -20px; background: linear-gradient(0deg, color-mix(in srgb, var(--low) 72%, transparent), color-mix(in srgb, var(--low) 46%, transparent) 52%, transparent); }
@@ -110,3 +110,10 @@
 .note.day .ft.ink { color: #24404F; text-shadow: 0 0 10px rgba(255, 255, 255, .8); }
 .note .ph.empty { display: flex; align-items: center; justify-content: center; padding: 0; } .note .ph.empty span { font-size: 22px; padding: 6px 14px; background: rgba(255, 255, 255, .8); color: #4F6A74; }
 .note .slot { font-size: 24px; }
+
+.note.day.single .s {grid-template-columns: 610px minmax(0,1fr);gap:30px}
+.note.day.single .tx p {font-size:28px}
+.note.day .tx p {text-wrap:pretty}
+.note.day .tx h3 span {text-wrap:balance}
+.note .npt .p {max-width:100%}
+.note .npt .p > * {max-width:100%}

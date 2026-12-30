@@ -52,20 +52,22 @@ const Note = (() => {
     const src = d.sourceShort || d.source, top = (x, n) => x.getBoundingClientRect().top - n.getBoundingClientRect().top;
 
     // ---------- 封面 ----------
-    const want = d.covers || [d.prices?.length && '价格', d.points?.length && '卖点'].filter(Boolean);
+    const want = d.covers?.length ? d.covers.map(x=>({'路线':'价格','亮点':'卖点'}[x] || x)) : [d.prices?.length && '价格', d.points?.length && '卖点'].filter(Boolean);
     if (!want.length) want.push('价格');
+    if (d.prices?.length && !want.includes('价格')) say('指定的亮点封面不显示费用，要展示费用请在 covers 加上路线');
+    if (d.points?.length && !want.includes('卖点')) say('指定的路线封面不显示亮点，要展示亮点请在 covers 加上亮点');
     if (want.includes('价格')) {
       const map = d.stops?.length > 1;
       const n = page('c1', `${photo(d.photo, d.focus)}<div class="veil t"></div><div class="veil b"></div><div class="veil s"></div>
         <div class="top">${en.length ? `<div class="nen" aria-hidden="true">${en.map((x) => `<div>${esc(x)}</div>`).join('')}${logo('in')}</div>` : logo('solo')}<div class="ntt">${bold(lines(d.title).join(''))}</div>${d.sub ? `<div class="nsub">${bold(d.sub)}</div>` : ''}${d.time ? `<div class="ntime">${lines(d.time).map((x) => `<div>${esc(x)}</div>`).join('')}</div>` : ''}</div>
         <div class="nprice">${(d.prices || []).map((p) => `<div class="p"><span>${esc(p.name || '价格')}：</span><div><b>${esc(isNum(p.amount) ? money(p.amount).replace(/,/g, '') : p.amount)}</b>${isNum(p.amount) ? `<i>${[...(p.unit || '元')].map((c) => `<em>${esc(c)}</em>`).join('')}</i>` : ''}</div></div>`).join('')}${d.note ? `<div class="nnote">${clause(d.note)}</div>` : ''}${small(src)}</div>
-        ${map ? route(d.stops, d.ride || '飞机', say) : ''}`); n.classList.toggle('mapped', map);
+        ${map ? route(d.stops, d.ride || '不画', say) : ''}`); n.classList.toggle('mapped', map);
       const e = [...n.querySelectorAll('.nen > div:not(.nlogo)')], lg = n.querySelector('.nlogo.in');
       if (e.length) {
-        const px = e.map((x) => { fitLine(x, 992, 126, 40); return parseFloat(x.style.fontSize); }), m = Math.min(...px), last = e[e.length - 1]; e.forEach((x) => (x.style.fontSize = m + 'px'));
+        const px = e.map((x) => { fit(x, 992, 126, 40, '英文标题'); return parseFloat(x.style.fontSize); }), m = Math.min(...px), last = e[e.length - 1]; e.forEach((x) => (x.style.fontSize = m + 'px'));
         if (lg) { const free = 992 - last.scrollWidth; if (free > lg.offsetWidth + 50) { lg.style.left = last.scrollWidth + 34 + 'px'; lg.style.bottom = m * 0.2 + 'px'; } else { lg.className = 'nlogo solo'; e[0].before(lg); } }  // 英文那行放不下昵称，就把昵称放到最上面
       }
-      fit(n.querySelector('.ntt'), 980, 176, 96, '标题'); fit(n.querySelector('.nsub'), 900, 64, 36, '副标题');
+      fit(n.querySelector('.ntt'), 980, 180, 76, '标题'); fit(n.querySelector('.nsub'), 900, 64, 36, '副标题');
       const nums = [...n.querySelectorAll('.nprice .p b')], room = map ? 470 : 760; nums.forEach((x) => fitLine(x, room, nums.length > 1 ? 142 : 178, 60)); if (nums.length > 1) { const m = Math.min(...nums.map((x) => parseFloat(x.style.fontSize))); nums.forEach((x) => (x.style.fontSize = m + 'px')); }
       const a = n.querySelector('.top').getBoundingClientRect(), b = n.querySelector('.nprice').getBoundingClientRect(), fine = n.querySelector('.nprice .nfine');
       if (a.bottom > b.top - 10) say(fine && fine.offsetHeight > 100 ? '✗封面_旅行记录：最底下的小字太长，把价格顶上去了，另写一句短的 sourceShort' : '✗封面_旅行记录：上面的字和价格碰到一起了，sub 或者 time 去掉一样');
@@ -84,23 +86,39 @@ const Note = (() => {
         ${d.big ? `<svg class="nol" width="0" height="0"><filter id="nol" x="-2%" y="-10%" width="104%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.500" result="a"/><feComposite in="a" in2="SourceAlpha" operator="out" result="b"/><feFlood flood-color="#fff"/><feComposite in2="b" operator="in"/></filter></svg><div class="nbig" aria-hidden="true">${esc(d.big)}</div>` : ''}${small(src, 'mid')}`);
       const at = (s) => n.querySelector(s), t = at('.ntt'), w = at('.nw3'), q = at('.npt'); t.style.top = at('.nlogo') ? '116px' : '70px';
       fit(t, 984, 172, 84, '标题'); const h = t.offsetTop + t.offsetHeight + 10; at('.rule').style.top = h + 'px'; if (w) w.style.top = h + 16 + 'px'; q.style.top = h + (w ? 96 : 50) + 'px';
-      if (at('.nbig')) fitLine(at('.nbig'), 984, 190, 60);
-      if (pt.length > 4) say('卖点款封面只放四个卖点，多出来的没画');
-      Tone.paint(n, at('.veil.t'), d.photo, d.focus, [at('.nlogo'), t, q], { need: 2.15, pad: 160 });
+      if (at('.nbig')) fit(at('.nbig'), 984, 190, 60, '底部英文');
+      if (w && w.scrollWidth>w.clientWidth+1) say('✗封面关键词太长，请缩短');
+      if (words3.length>3) say('✗封面关键词最多三组');
+      if (!pt.length) say('✗亮点封面请填写 points，或改用路线封面');
+      if ([...q.querySelectorAll('h4,p')].some(el=>el.scrollWidth>el.clientWidth+5) || top(q,n)+q.offsetHeight>700)
+        say('✗封面亮点占用过多画面，请缩短到每组一个标题和两句短话');
+      if (at('.nbig') && at('.nfine') && top(at('.nfine'),n)<1355)
+        at('.nbig').style.bottom=(1460-top(at('.nfine'),n))+'px';
+      if (at('.nbig') && top(at('.nbig'),n)<1020) say('✗封面底部说明过长，请缩短 sourceShort');
+      if (pt.length > 4) say('✗亮点封面最多四组，请把其余内容移到行程页');
+      Tone.paint(n, at('.veil.t'), d.photo, d.focus, [at('.nlogo'), t, q], { need: 2.65, pad: 170, max: 0.72 });
       Tone.paint(n, at('.veil.b'), d.photo, d.focus, [at('.nbig'), at('.nfine')], { side: 'bottom', need: 2.3, pad: 150 });
       quiet(n, d.photo, d.focus, [t, ...n.querySelectorAll('.npt .p'), at('.nfine')], '封面_旅行亮点');
-      out.push({ name: '01_封面_旅行亮点', node: n });
+      out.push({ name: out.length?'02_封面_旅行亮点':'01_封面_旅行亮点', node: n });
     }
 
     // ---------- 参考行程 ----------
     if (d.plan !== false && days.length) {
       const row = (x, i) => { const sp = x.spots || [], pics = sp.filter((s) => s.photo).slice(0, 3), show = x.photos === true && pics.length > 1, said = sp.filter((s) => s.d), bare = sp.filter((s) => !s.d).map((s) => s.t); return `<div class="r"><div class="dot"></div><div class="lb">Day ${i + 1}</div><div class="bd"><div class="h"><b>${bold(x.t)}${x.sub ? `<span class="cl"><i>｜</i>${bold(x.sub)}</span>` : ''}</b>${x.stay ? `<em>住：${String(x.stay).split(/(?=或)/).map((s) => `<span class="cl">${words(s)}</span>`).join('')}</em>` : ''}</div>${said.map((s) => `<p>${clause(`${s.t}：${s.d}`)}</p>`).join('')}${bare.length ? `<p>${words(bare.join('、'))}</p>` : ''}${lines(x.lines).map((s) => `<p>${clause(s)}</p>`).join('')}${show ? `<div class="ps${pics.length === 2 ? ' two' : ''}">${pics.map((s) => photo(s.photo, crop(s, 1.75))).join('')}</div>` : ''}</div></div>`; };
       const name = lines(d.planTitle || d.title).join('').replace(/\*\*/g, '');
-      const make = (from, to, tag) => { const n = page('plan', `${back('')}<div class="sheet"><div class="ttl"><b>${esc(name)}</b><span>${esc(d.plan || '参考行程')}${tag}</span></div><div class="rows">${days.slice(from, to).map((x, i) => row(x, from + i)).join('')}</div>${small(d.source)}</div>`); fitLine(n.querySelector('.ttl'), 976, 84, 44); return n; };
-      // 天数少就把字放大一点，天数多就缩一点，缩到 0.88 还放不下才分两张
+      const make = (from, to, tag) => { const n = page('plan', `${back('')}<div class="sheet"><div class="ttl"><b>${esc(name)}</b><span>${esc(d.plan || '参考行程')}${tag}</span></div><div class="rows">${days.slice(from, to).map((x, i) => row(x, from + i)).join('')}</div>${small(d.source)}</div>`); fit(n.querySelector('.ttl'), 976, 84, 44, '行程标题'); return n; };
+      // 天数少就把字放大一点，天数多就缩一点，缩到 0.88 还放不下才分页
       const full = (n) => { const s = n.querySelector('.rows'); for (const [z, gap] of [[1.14, 34], [1.07, 30], [1, 26], [0.96, 22], [0.92, 18], [0.88, 14]]) { s.style.setProperty('--z', z); s.style.gap = gap + 'px'; if (s.scrollHeight <= s.clientHeight + 1) return true; } return false; };
-      let list = [make(0, days.length, '')];
-      if (!full(list[0]) && days.length > 1) { list[0].remove(); const h = Math.ceil(days.length / 2); list = [make(0, h, '（上）'), make(h, days.length, '（下）')]; }
+      // 按完整日期分组，长行程可连续分多页。每次先尝试整段，放不下再平分。
+      function paginate(from, to) {
+        const tag = to-from === days.length ? '' : ' · D'+(from+1)+(to>from+1?'–'+to:'');
+        const n = make(from, to, tag);
+        if (full(n) || to-from === 1) return [n];
+        n.remove();
+        const mid = Math.ceil((from+to)/2);
+        return [...paginate(from,mid), ...paginate(mid,to)];
+      }
+      const list = paginate(0,days.length);
       const fits = list.map(full), z = Math.min(...list.map((n) => +n.querySelector('.rows').style.getPropertyValue('--z'))), short = [];  // 分成两张的，字号一样、白纸一样高
       list.forEach((n, i) => {
         if (!fits[i]) say(`✗参考行程${list.length > 1 ? `第 ${i + 1} 张` : ''}放不下，每天少写一两条，或者有的天把 photos 关掉`);
@@ -108,20 +126,15 @@ const Note = (() => {
         n.querySelectorAll('.h > b > .cl').forEach((c) => { if (top(c, n) > top(c.parentNode, n) + 8) c.classList.add('nl'); });  // 副标题整段换到第二行时，前面那条竖线不画。要等字号定了再看
         const used = [...s.children].reduce((a, x) => a + x.offsetHeight, 0), gaps = Math.max(1, s.children.length - 1), gap = Math.max(10, Math.min((s.clientHeight - used) / gaps, 50)); s.style.gap = gap + 'px';
         short.push(s.clientHeight - used - gap * gaps > 130);
-        out.push({ name: `02_参考行程${list.length > 1 ? ['_上', '_下'][i] : ''}`, node: n });
+        out.push({ name: `${String(out.length+1).padStart(2,'0')}_参考行程${list.length > 1 ? '_'+String(i+1).padStart(2,'0') : ''}`, node: n });
       });
       if (short.every(Boolean)) list.forEach((n) => n.querySelector('.sheet').classList.add('short'));  // 天数少，白纸缩到内容那么高，摆在中间
     }
 
     // ---------- 每天一页 ----------
-    const few = [];
-    days.forEach((x, i) => {
-      const has = (x.spots || []).filter((s) => s.photo !== undefined), sp = has.slice(0, 3);
-      if (x.page === false) return;
-      if (sp.length < 2) { few.push(i + 1); return; }
-      if (has.length > 3) say(`第 ${i + 1} 天有 ${has.length} 处写了照片，单页只放前三处，「${has.slice(3).map((s) => s.t).join('、')}」没画上。最要紧的放前面`);
-      const ink = !d.back || d.back.foot > 0.55, tag = x.line || plus, n = page('day', `${back('soft')}<div class="hd"><div class="t"><b>D${i + 1} ${bold(x.t)}</b>${x.sub ? `<span>${bold(x.sub)}</span>` : ''}</div>${tag ? `<div class="e" aria-hidden="true">${esc(tag)}</div>` : ''}</div>
-        <div class="ls">${sp.map((s) => `<div class="s"><div class="pc">${photo(s.photo, crop(s, sp.length > 2 ? 2.3 : 1.5))}</div><div class="tx"><h3>${TICK}<span>${words(s.t)}</span></h3>${s.d ? `<p>${clause(s.d)}</p>` : ''}</div></div>`).join('')}</div><div class="ft${ink ? ' ink' : ''}">${logo('foot', ink)}${small(d.source, '', '')}</div>`);
+    function detail(x, i, sp, part) {
+      const ink = !d.back || d.back.foot > 0.55, tag = x.line || plus, n = page(sp.length===1?'day single':'day', `${back('soft')}<div class="hd"><div class="t"><b>D${i + 1} ${bold(x.t)}</b>${x.sub ? `<span>${bold(x.sub)}</span>` : ''}</div>${tag ? `<div class="e" aria-hidden="true">${esc(tag)}</div>` : ''}</div>
+        <div class="ls">${sp.map((s) => `<div class="s"><div class="pc">${photo(s.photo, crop(s, sp.length > 2 ? 2.3 : sp.length===1 ? 0.75 : 1.5))}</div><div class="tx"><h3>${TICK}<span>${words(s.t)}</span></h3>${s.d ? `<p>${clause(s.d)}</p>` : ''}</div></div>`).join('')}</div><div class="ft${ink ? ' ink' : ''}">${logo('foot', ink)}${small(d.source, '', '')}</div>`);
       const hd = n.querySelector('.hd'), t = hd.querySelector('.t'), b = t.querySelector('b'), u = t.querySelector('span'), e = hd.querySelector('.e');
       fitLine(b, 952, 78, 52); if (b.scrollWidth > 952) say(`✗第 ${i + 1} 天的标题太长，留八个字以内`);
       if (u) { const free = 952 - b.scrollWidth - 18; u.style.fontSize = '34px'; const f = Math.min(34, (34 * free) / u.scrollWidth); if (f >= 25) u.style.fontSize = f + 'px'; else { t.classList.add('two'); fitLine(u, 952, 34, 25); } }
@@ -130,12 +143,25 @@ const Note = (() => {
       const y = Math.max(262, top(hd, n) + hd.offsetHeight + 40), each = (1132 - y - 19 * (sp.length - 1)) / sp.length; n.querySelector('.ls').style.top = y + 'px';
       [...n.querySelectorAll('.s')].forEach((r, j) => {
         r.style.height = Math.round(each) + 'px'; const tx = r.querySelector('.tx'), s = r.querySelector('h3 span'), g = document.createRange(); g.selectNodeContents(s);
+        const title = r.querySelector('h3');
+        // 优先让短地名单行，长地名分行，图框与右边文字保持相同的中心线。
+        for (let size=35;size>=29;size-=2) {
+          title.style.fontSize=size+'px';
+          if(s.offsetHeight <= size*1.45) break;
+        }
         Object.assign(s.style, { width: Math.ceil(g.getBoundingClientRect().width) + 1 + 'px', flex: 'none' });  // 名字折成两行时，对勾还是紧挨着字
         if (tx.scrollHeight > each + 4) say(`✗第 ${i + 1} 天「${sp[j].t}」的字太多，说明留两小句，每句十二个字以内`);
       });
-      out.push({ name: `${String(i + 3).padStart(2, '0')}_D${i + 1}`, node: n });
+      out.push({ name: `${String(out.length+1).padStart(2, '0')}_D${i+1}${part?'_续'+part:''}`, node: n });
+    }
+    days.forEach((x,i)=>{
+      if (x.page===false) return;
+      const pics=(x.spots||[]).filter(s=>s.photo!==undefined);
+      if (!pics.length && d.plan===false) say('✗第'+(i+1)+'天没有配图，请开启行程页或补照片');
+      // 四张分成两组双图，避免最后一页只剩一张。
+      let part=0;
+      while (pics.length) detail(x,i,pics.splice(0,pics.length===4?2:3),part++);
     });
-    if (few.length && !D.slots) say(`第 ${few.join('、')} 天写了照片的景点不到两处，没有单出一页。想出就补照片；不想出就在那天写 "page": false`);
     if (!d.back && days.length && !D.slots) say('没写底图（back），行程页和每天那几页先用浅色渐变垫着。放一张没有人、天空干净的竖照片会更好看');
     if (out.length > 18) say(`一共 ${out.length} 张，一条笔记可能放不下，发布页说能放几张就挑几张`);
   }

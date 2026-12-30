@@ -9,7 +9,7 @@
    0.6
   ],
   "back": "示例/素材/冰雪/底图_雪原.jpg",
-  "title": "哈尔滨",
+  "title": "哈尔滨亲子",
   "en": [
    "HARBIN FAMILY",
    "WINTER"
@@ -126,7 +126,8 @@
       "d": "晚上把手脚都暖回来"
      }
     ],
-    "line": "YABULI"
+    "line": "YABULI",
+    "page": true
    },
    {
     "t": "去雪乡",
@@ -173,7 +174,21 @@
   ],
   "source": "示例：行程仅作示意。照片 Rincewind42（CC BY 2.0），有裁切；人物和部分画面为 AI 示意图",
   "sourceShort": "示例：行程仅作示意，人物为 AI 示意图",
-  "plan": "行程一览",
-  "edition": "画报"
+  "plan": "参考行程",
+  "edition": "经典",
+  "ride": "高铁",
+  "prices": [
+   {
+    "name": "成人预算",
+    "amount": 4800,
+    "unit": "元/人"
+   },
+   {
+    "name": "儿童预算",
+    "amount": 2600,
+    "unit": "元/人"
+   }
+  ],
+  "note": "虚构预算示例 · 不含往返交通"
  }
 }

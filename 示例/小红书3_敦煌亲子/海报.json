@@ -9,12 +9,12 @@
    0.6
   ],
   "back": "示例/素材/大漠/底图_沙天.jpg",
-  "title": "敦煌",
+  "title": "丝路亲子漫游",
   "en": [
    "DUNHUANG FAMILY",
    "JOURNEY"
   ],
-  "sub": "带孩子走一趟丝绸之路",
+  "sub": "从黄河边走到鸣沙山",
   "time": [
    "8天",
    "7晚"
@@ -157,7 +157,8 @@
   ],
   "source": "示例：行程仅作示意。照片 Hiroki Ogawa、guan、Immanuel Giel、Jiaqian AirplaneFan（CC BY 3.0），AkakiBalanchivadze（CC BY 4.0），有裁切；人物和部分画面为 AI 示意图",
   "sourceShort": "示例：行程仅作示意，人物为 AI 示意图",
-  "plan": "行程一览",
-  "edition": "画报"
+  "plan": "参考行程",
+  "edition": "经典",
+  "ride": "不画"
  }
 }

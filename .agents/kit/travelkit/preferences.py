@@ -14,7 +14,7 @@ OPTIONS = {
     "版式": ("画报", "经典"), "色调": ("晴空", "青山", "暖沙"),
     "标题字体": ("宋体", "黑体"), "封面位置": ("top", "bottom"),
     "节奏": ("slow", "normal", "fast"),
-    "选片": (), "构图": (), "文案": (), "剪辑": (),
+    "套图封面": ("路线", "亮点", "双封面"), "选片": (), "构图": (), "文案": (), "剪辑": (),
 }
 
 
@@ -70,6 +70,13 @@ def start(folder: Path, spec: dict, kind: str, data: dict) -> None:
             d = spec["data"]
             if "版式" in style:
                 d["edition"] = style["版式"]
+            if spec["template"] == "note" and d.get("edition") == "经典" and "套图封面" in style:
+                cover = style["套图封面"]
+                d["covers"] = ["路线", "亮点"] if cover == "双封面" else [cover]
+                if "亮点" in d["covers"]:
+                    d["words"] = ["【地点】", "【季节】", "【主题】"]
+                    d["big"] = "【目的地英文】"
+                    d["points"] = [{"t": f"【亮点{i}】", "d": ["【具体场景】", "【玩法】"]} for i in range(1, 5)]
             if "色调" in style and (spec["template"] == "note" or d.get("edition") == "画报"):
                 d["look"] = style["色调"]
             if spec["template"] == "social" and "封面位置" in style:

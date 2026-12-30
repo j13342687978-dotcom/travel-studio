@@ -2,14 +2,14 @@
  "说明": "排版示例，行程和数字均为虚构。素材来源见对应目录的 CSV。",
  "template": "note",
  "data": {
-  "look": "青山",
+  "look": "晴空",
   "photo": "示例/素材/海岛/示意_海边一家.jpg",
   "focus": [
    0.5,
    0.6
   ],
   "back": "示例/素材/海岛/底图_海天.jpg",
-  "title": "普吉岛",
+  "title": "普吉岛亲子海岛游",
   "en": [
    "PHUKET FAMILY",
    "HOLIDAY"
@@ -165,7 +165,43 @@
   ],
   "source": "示例：行程仅作示意。照片 Vyacheslav Argenberg、Arthur Taksin（CC BY 4.0），Phuket@photographer.net、Sharon Hahn Darlin（CC BY 2.0），有裁切和调色；人物和部分画面为 AI 示意图",
   "sourceShort": "示例：行程仅作示意，人物为 AI 示意图",
-  "plan": "行程一览",
-  "edition": "画报"
+  "plan": "参考行程",
+  "edition": "经典",
+  "words": [
+   "PHUKET",
+   "MAYA BAY",
+   "FAMILY"
+  ],
+  "big": "THAILAND",
+  "points": [
+   {
+    "t": "乘船找海湾",
+    "d": [
+     "看长尾船穿过石灰岩",
+     "靠岸后踩一踩白沙"
+    ]
+   },
+   {
+    "t": "和鱼群游一段",
+    "d": [
+     "戴上面镜往下看",
+     "珊瑚间藏着小鱼"
+    ]
+   },
+   {
+    "t": "慢逛彩色老城",
+    "d": [
+     "沿着骑楼找颜色",
+     "挑一扇喜欢的窗"
+    ]
+   },
+   {
+    "t": "等一次海上日落",
+    "d": [
+     "傍晚走到神仙半岛",
+     "看棕榈树变成剪影"
+    ]
+   }
+  ]
  }
 }
