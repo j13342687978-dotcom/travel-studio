@@ -1,7 +1,7 @@
 {
  "说明": "示例。同一张照片出四种比例的封面，再加三张图文。",
  "template": "social",
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "data": {
   "photo": "示例/素材/日落.jpg",
   "focus": [0.5, 0],

@@ -1,4 +1,4 @@
-/* 视频的文字层：1080×1920，背景透明，叠在实拍上。颜色都来自 品牌.json，不在这里写死。 */
+/* 视频的文字层：1080×1920，背景透明，叠在实拍上。颜色都来自 设置.json，不在这里写死。 */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; }
 #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; line-break: strict; }

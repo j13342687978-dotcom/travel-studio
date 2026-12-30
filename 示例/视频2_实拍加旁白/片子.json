@@ -6,7 +6,7 @@
  "column": "城市散步",
  "voice": {"engine": "qwen3", "speaker": "Serena"},
  "music": {"file": "示例/素材/示例配乐.m4a"},
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "cover": {"scene": 5, "en": ["HONG KONG"], "kicker": ""},
  "scenes": [
   {"media": "示例/素材/海湾.mp4", "in": 0.3, "say": "第一次来香港，一天怎么走才不赶？", "source": "旁白为 AI 配音"},
@@ -25,7 +25,7 @@
    "in": 0.6,
    "say": "这一天，你想从哪一站开始？",
    "lines": ["这一天，你想", "从哪一站开始？"],
-   "cta": "评论区告诉我们",
+   "cta": "评论区告诉我",
    "source": "画面：Bert Brothers、Smaty SHI，CC BY 3.0，来自维基共享，有裁切和调色"
   }
  ]

@@ -1,7 +1,7 @@
 {
  "说明": "示例。卡片和「视频4_攻略讲解」是同一份内容，海报和视频一起出。",
  "template": "guide",
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "data": {
   "photo": "示例/素材/浅水湾.jpg",
   "focus": [0.5, 0.5],

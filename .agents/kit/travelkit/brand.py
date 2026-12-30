@@ -1,4 +1,4 @@
-"""品牌空位：署名、标志、颜色、口号、授权标记都从 品牌/品牌.json 读。没填的不画，出图时列出还缺什么。"""
+"""个性化设置：署名、标志、颜色、口号、授权标记都从 个性化设置/设置.json 读。没填的不画，出图时列出还缺什么。"""
 from __future__ import annotations
 
 import difflib
@@ -13,7 +13,7 @@ _COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
 KNOWN = ["说明", "name", "credit", "slogan", "logo", "logoOnDark", "licenseLabel", "license", "phone", "qr", "qrNote", "theme", "colors", "titleFont", "speaker", "loudness", "banned"]
 
 
-OWN = {"品牌.json": "品牌_空白.json", "我们的规矩.md": "我们的规矩_空白.md"}  # 自己填的那份不进仓库，工具更新时才不会打架
+OWN = {"设置.json": "设置_空白.json", "个人偏好.md": "个人偏好_空白.md"}  # 自己填的那份不进仓库，工具更新时才不会打架
 
 
 def ensure() -> None:
@@ -26,11 +26,11 @@ def ensure() -> None:
 
 def load(project: dict | None = None) -> dict:
     ensure()
-    b = load_json(BRAND_DIR / "品牌.json")
+    b = load_json(BRAND_DIR / "设置.json")
     for k in b:
         if k not in KNOWN:
             near = difflib.get_close_matches(k, KNOWN, 1, 0.6)
-            raise KitError(f"品牌.json 里的「{k}」不认识" + (f"，是不是想写 {near[0]}？" if near else ""), "能写的有：" + "、".join(x for x in KNOWN if x != "说明"))
+            raise KitError(f"设置.json 里的「{k}」不认识" + (f"，是不是想写 {near[0]}？" if near else ""), "能写的有：" + "、".join(x for x in KNOWN if x != "说明"))
     b.update({k: v for k, v in ((project or {}).get("brand") or {}).items()})
     themes = load_json(WEB / "themes.json")
     name = b.get("theme") or "晴空"
@@ -39,9 +39,9 @@ def load(project: dict | None = None) -> dict:
     colors = dict(themes[name])
     for k, v in (b.get("colors") or {}).items():
         if k not in colors:
-            raise KitError(f"品牌.json 的 colors 里没有「{k}」这一项", "能写的有：" + "、".join(colors))
+            raise KitError(f"设置.json 的 colors 里没有「{k}」这一项", "能写的有：" + "、".join(colors))
         if not _COLOR.match(str(v)):
-            raise KitError(f"品牌.json 里 {k} 的颜色写错了：{v}", "要写成 #0E5A6B 这样，井号加六位")
+            raise KitError(f"设置.json 里 {k} 的颜色写错了：{v}", "要写成 #0E5A6B 这样，井号加六位")
         colors[k] = v
     b["colors"] = colors
     for k in ("logo", "logoOnDark", "qr"):
@@ -49,7 +49,7 @@ def load(project: dict | None = None) -> dict:
             p = Path(b[k])
             p = p if p.is_absolute() else BRAND_DIR.parent / p if (BRAND_DIR.parent / p).exists() else BRAND_DIR / p.name
             if not p.exists():
-                raise KitError(f"品牌.json 写的{SLOTS.get(k, '标志图片')}找不到：{b[k]}", "把图片放进「品牌」文件夹，这里写文件名")
+                raise KitError(f"设置.json 写的{SLOTS.get(k, '标志图片')}找不到：{b[k]}", "把图片放进「个性化设置」文件夹，这里写文件名")
             b[k] = str(p)
     b["dark"] = luminance(colors["bg"]) < 0.2
     return b

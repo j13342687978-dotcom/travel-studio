@@ -211,7 +211,7 @@ def _doubt(j: dict, marks: list, y: np.ndarray) -> None:
 
 
 def audition() -> Path:
-    """每个现成的声音各念一遍同一段话，挑一个写进 品牌.json 的 speaker。"""
+    """每个现成的声音各念一遍同一段话，挑一个写进 设置.json 的 speaker。"""
     from . import tts
     from .util import ROOT
 
@@ -222,5 +222,5 @@ def audition() -> Path:
             y, rate = engine.best(TEST_TEXT, seed=7, speaker=who)
             _save(tidy(y, rate), rate, out / f"{who}.wav")
             say(f"  {who}（{desc}）{len(y) / rate:.1f} 秒")
-    ok(f"试听在 {out}。挑好以后，把名字写进 品牌/品牌.json 的 speaker")
+    ok(f"试听在 {out}。挑好以后，把名字写进 个性化设置/设置.json 的 speaker")
     return out

@@ -5,7 +5,7 @@
  "title": ["在香港走一天", "从海边到夜景"],
  "column": "城市散步",
  "music": {"file": "示例/素材/示例配乐.m4a"},
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "cover": {"scene": 2, "en": ["HONG KONG"]},
  "scenes": [
   {"media": "示例/素材/海湾.mp4", "in": 0.5},
@@ -26,7 +26,7 @@
    "media": "示例/素材/夜景.mp4",
    "in": 0.6,
    "lines": ["下一站", "想去哪里？"],
-   "cta": "评论区告诉我们",
+   "cta": "评论区告诉我",
    "source": "画面：Bert Brothers、Smaty SHI，CC BY 3.0，来自维基共享，有裁切和调色"
   }
  ]

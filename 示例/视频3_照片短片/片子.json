@@ -5,7 +5,7 @@
  "title": ["香港的白天", "和晚上"],
  "column": "城市散步",
  "music": {"file": "示例/素材/示例配乐.m4a", "in": 16.77},
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "cover": {"scene": 4, "en": ["HONG KONG"], "kicker": ""},
  "scenes": [
   {"media": "示例/素材/海湾.jpg", "focus": [0.58, 0.5], "move": "in"},

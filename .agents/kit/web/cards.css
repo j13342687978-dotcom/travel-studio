@@ -1,4 +1,4 @@
-/* 信息卡的样子，视频和海报共用。颜色都从 品牌.json 来。 */
+/* 信息卡的样子，视频和海报共用。颜色都从 设置.json 来。 */
 .w { white-space: nowrap; }
 .card { position: absolute; left: 60px; right: 60px; --k: 1; --n: 1; font-size: calc(var(--k) * 36px); color: var(--ink); }
 .card .hi { color: var(--accent-text); }

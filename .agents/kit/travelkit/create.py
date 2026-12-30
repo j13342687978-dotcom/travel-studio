@@ -48,7 +48,7 @@ def _folder(name: str) -> Path:
 
 
 def copy(which: str, name: str = "", theme: str = "") -> None:
-    """把示例复制成自己的项目，去掉示例署名，换上 品牌.json 里的。用来看自己的风格是什么样。"""
+    """把示例复制成自己的项目，去掉示例署名，换上 设置.json 里的。用来看自己的风格是什么样。"""
     which = Path(which).name
     hits = [d for d in sorted(EXAMPLES.iterdir()) if d.is_dir() and which and which in d.name and any((d / n).exists() for n in ("片子.json", "海报.json"))]
     if len(hits) != 1:
@@ -56,7 +56,7 @@ def copy(which: str, name: str = "", theme: str = "") -> None:
     src = next(hits[0] / n for n in ("片子.json", "海报.json") if (hits[0] / n).exists())
     spec = load_json(src)
     spec.pop("brand", None)
-    (spec.get("voice") or {}).pop("speaker", None)  # 声音也跟着自己的品牌走
+    (spec.get("voice") or {}).pop("speaker", None)  # 声音也跟着自己的偏好走
     if theme:
         spec["brand"] = {"theme": theme}
     folder = _folder(name or "试_" + hits[0].name + ("_" + theme if theme else ""))

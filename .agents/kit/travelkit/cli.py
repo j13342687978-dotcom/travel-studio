@@ -86,7 +86,7 @@ def _keep(a, argv: list[str]) -> Path:
 def _go(a) -> int:
     from . import brand
 
-    brand.ensure()  # 第一次用：放好自己填的 品牌.json 和 我们的规矩.md
+    brand.ensure()  # 第一次用：放好自己填的 设置.json 和 个人偏好.md
     one = a.rest[0] if a.rest else ""
     if a.cmd == "doctor":
         from . import doctor

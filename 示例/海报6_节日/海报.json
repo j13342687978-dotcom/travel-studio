@@ -2,7 +2,7 @@
  "说明": "示例。一张好照片，字越少越好。",
  "template": "festival",
  "size": "9:16",
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "data": {
   "photo": "示例/素材/海岛/示意_新年日出.jpg",
   "focus": [0.5, 0.5],

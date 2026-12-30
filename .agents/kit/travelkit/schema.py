@@ -70,7 +70,7 @@ PARTS = {
     "flights": ("items", {"way": TEXT, "day": TEXT, "no": TEXT, "from": TEXT, "to": TEXT, "dep": TEXT, "arr": TEXT}, ["from", "to", "dep", "arr"], 1, {"head": TEXT, "note": TEXT}),
 }
 POSTER["tour"] = {**{k: v for k, v in BASE.items() if k not in ("sub", "badge")}, "look": one("海岛", "喜庆", "大漠", "山水"), "titleArt": ("text", '"标题.png"，透明底'), "code": TEXT, "tags": TEXTS, "sticker": TEXTS, "gift": TEXTS, "route": TEXTS, "promo": TEXT,
-                  "price": ("price", '{"amount": 2999, "unit": "元/人起", "note": "不含什么"}'), "dates": ("dates", '{"label": "日期", "items": ["1月9日", "1月16日"]}'), "badges": ("badges", '[{"icon": "nobuy", "t": "纯玩无购物"}]'),
+                  "price": ("price", '{"amount": 2999, "unit": "元/人", "note": "两人平摊"}'), "dates": ("dates", '{"label": "日期", "items": ["1月9日", "1月16日"]}'), "badges": ("badges", '[{"icon": "nobuy", "t": "自由探索"}]'),
                   "sections": ("sections", '[{"type": "spots", "head": "必玩景点", "photos": [...]}]'), "end": TEXT, "qrNote": TEXT, "lanterns": BOOL, "versions": TEXTS, "sourceShort": TEXT}
 NOTE_SPOT = {"photo": PHOTO, "focus": FOCUS, "t": TEXT, "d": TEXT}
 NOTE_DAY = {"t": TEXT, "sub": TEXT, "stay": TEXT, "line": TEXT, "spots": ("items", '[{"photo": "…", "t": "…", "d": "…"}]'), "lines": TEXTS, "photos": BOOL, "page": BOOL}

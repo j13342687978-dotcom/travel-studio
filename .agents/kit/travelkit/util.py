@@ -14,10 +14,10 @@ import unicodedata
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent  # 工具本身，在 .agents/kit 里
-ROOT = KIT.parent.parent  # 打开的那个文件夹：品牌、示例、项目、手册都在这一层
+ROOT = KIT.parent.parent  # 打开的那个文件夹：个性化设置、示例、项目、手册都在这一层
 WEB = KIT / "web"
 FONTS = WEB / "fonts"
-BRAND_DIR = ROOT / "品牌"
+BRAND_DIR = ROOT / "个性化设置"
 PROJECTS = ROOT / "项目"
 EXAMPLES = ROOT / "示例"
 IS_MAC = sys.platform == "darwin"

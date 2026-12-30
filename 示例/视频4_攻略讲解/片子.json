@@ -6,7 +6,7 @@
  "column": "攻略",
  "source": "示例数据，数字都是编的，只看版式",
  "music": {"file": "示例/素材/示例配乐.m4a"},
- "brand": {"name": "示例旅行"},
+ "brand": {"name": "Travel Studio"},
  "cover": {"scene": 8, "en": ["HONG KONG"]},
  "scenes": [
   {"media": "示例/素材/大桥.mp4", "in": 0.3},

@@ -189,7 +189,7 @@ def _facts(spec: dict, d: dict, b: dict, rep: Report) -> None:
         if not price.get("note"):
             rep.warn.append("请区分预算和实付，注明人数和统计范围")
     if t == "festival" and d.get("qr") and not b.get("qr"):
-        rep.warn.append("写了 \"qr\": true，但 品牌/品牌.json 的 qr 还空着，图上没有二维码")
+        rep.warn.append("写了 \"qr\": true，但 个性化设置/设置.json 的 qr 还空着，图上没有二维码")
     rep.warn += brand_mod.images(b)
     if t == "social" and d.get("source") and not d.get("pages"):
         rep.warn.append("封面上不画出处。用了要署名的照片，发布时把作者写进描述里")

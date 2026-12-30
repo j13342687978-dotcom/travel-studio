@@ -137,7 +137,7 @@
   };
   T.note = (d) => Note.build(d, { add, say, photo, lines, isNum, money, B, D, mark, crop, quiet }, out);
   const text = (s) => (s.match(/[\u4e00-\u9fff]/g) || []).length;
-  const size = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => { dims[src] = [i.naturalWidth || 400, i.naturalHeight || 120]; ok(); }; i.onerror = () => { say('✗品牌里的图片打不开：' + decodeURI(src).split('/').pop()); ok(); }; i.src = src; });  // 标志先量好大小，排版时才知道占多宽
+  const size = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => { dims[src] = [i.naturalWidth || 400, i.naturalHeight || 120]; ok(); }; i.onerror = () => { say('✗个性化设置里的图片打不开：' + decodeURI(src).split('/').pop()); ok(); }; i.src = src; });  // 标志先量好大小，排版时才知道占多宽
   const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = ok; i.onerror = () => { say('✗工具自带的图打不开：' + src); ok(); }; i.src = src; });
 
   async function build(data) {
