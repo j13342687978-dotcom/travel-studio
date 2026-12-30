@@ -73,10 +73,11 @@ const Note = (() => {
       if (a.bottom > b.top - 10) say(fine && fine.offsetHeight > 100 ? '✗封面_旅行记录：最底下的小字太长，把价格顶上去了，另写一句短的 sourceShort' : '✗封面_旅行记录：上面的字和价格碰到一起了，sub 或者 time 去掉一样');
       // 罩色三条：上面管标题和「几天几晚」，左下管价格，最底下管小字和路线图。一块字只归一条管，叠两层会糊成一团
       const head = [...n.querySelectorAll('.nen > div,.ntt,.nsub,.ntime,.top > .nlogo')], low = [...n.querySelectorAll('.nprice > *')], at = (s) => n.querySelector(s);
-      Tone.paint(n, at('.veil.t'), d.photo, d.focus, head, { need: 1.85, pad: 200, max: 0.7, more: at('.ntime') && [at('.ntime'), 2.6] });
-      Tone.paint(n, at('.veil.b'), d.photo, d.focus, [at('.nrt') || fine], { side: 'bottom', need: 2.2, pad: 180 });
-      Tone.paint(n, at('.veil.s'), d.photo, d.focus, low, { side: 'bottom', need: 2.55, pad: 170, width: 0.6, max: 0.74 });
-      quiet(n, d.photo, d.focus, [at('.ntt'), at('.nsub'), ...n.querySelectorAll('.nprice > *'), at('.nrt')], '封面_旅行记录');
+      const focus = Subject.cover(n,d,say,'路线封面');
+      Tone.paint(n, at('.veil.t'), d.photo, focus, head, { need: 1.85, pad: 200, max: 0.7, more: at('.ntime') && [at('.ntime'), 2.6] });
+      Tone.paint(n, at('.veil.b'), d.photo, focus, [at('.nrt') || fine], { side: 'bottom', need: 2.2, pad: 180 });
+      Tone.paint(n, at('.veil.s'), d.photo, focus, low, { side: 'bottom', need: 2.55, pad: 170, width: 0.6, max: 0.74 });
+      quiet(n, d.photo, focus, [at('.ntt'), at('.nsub'), ...n.querySelectorAll('.nprice > *'), at('.nrt')], '封面_旅行记录');
       out.push({ name: '01_封面_旅行记录', node: n });
     }
     if (want.includes('卖点')) {
@@ -96,9 +97,10 @@ const Note = (() => {
         at('.nbig').style.bottom=(1460-top(at('.nfine'),n))+'px';
       if (at('.nbig') && top(at('.nbig'),n)<1020) say('✗封面底部说明过长，请缩短 sourceShort');
       if (pt.length > 4) say('✗亮点封面最多四组，请把其余内容移到行程页');
-      Tone.paint(n, at('.veil.t'), d.photo, d.focus, [at('.nlogo'), t, q], { need: 2.65, pad: 170, max: 0.72 });
-      Tone.paint(n, at('.veil.b'), d.photo, d.focus, [at('.nbig'), at('.nfine')], { side: 'bottom', need: 2.3, pad: 150 });
-      quiet(n, d.photo, d.focus, [t, ...n.querySelectorAll('.npt .p'), at('.nfine')], '封面_旅行亮点');
+      const focus = Subject.cover(n,d,say,'亮点封面');
+      Tone.paint(n, at('.veil.t'), d.photo, focus, [at('.nlogo'), t, q], { need: 2.65, pad: 170, max: 0.72 });
+      Tone.paint(n, at('.veil.b'), d.photo, focus, [at('.nbig'), at('.nfine')], { side: 'bottom', need: 2.3, pad: 150 });
+      quiet(n, d.photo, focus, [t, ...n.querySelectorAll('.npt .p'), at('.nfine')], '封面_旅行亮点');
       out.push({ name: out.length?'02_封面_旅行亮点':'01_封面_旅行亮点', node: n });
     }
 
@@ -137,12 +139,28 @@ const Note = (() => {
         <div class="ls">${sp.map((s) => `<div class="s"><div class="pc">${photo(s.photo, crop(s, sp.length > 2 ? 2.3 : sp.length===1 ? 0.75 : 1.5))}</div><div class="tx"><h3>${TICK}<span>${words(s.t)}</span></h3>${s.d ? `<p>${clause(s.d)}</p>` : ''}</div></div>`).join('')}</div><div class="ft${ink ? ' ink' : ''}">${logo('foot', ink)}${small(d.source, '', '')}</div>`);
       const hd = n.querySelector('.hd'), t = hd.querySelector('.t'), b = t.querySelector('b'), u = t.querySelector('span'), e = hd.querySelector('.e');
       fitLine(b, 952, 78, 52); if (b.scrollWidth > 952) say(`✗第 ${i + 1} 天的标题太长，留八个字以内`);
-      if (u) { const free = 952 - b.scrollWidth - 18; u.style.fontSize = '34px'; const f = Math.min(34, (34 * free) / u.scrollWidth); if (f >= 25) u.style.fontSize = f + 'px'; else { t.classList.add('two'); fitLine(u, 952, 34, 25); } }
-      if (e) fitLine(e, 952, t.classList.contains('two') ? 34 : 42, 24);
-      // 几张照片一样高；标题多占一行时整块往下让
-      const y = Math.max(262, top(hd, n) + hd.offsetHeight + 40), each = (1132 - y - 19 * (sp.length - 1)) / sp.length; n.querySelector('.ls').style.top = y + 'px';
+      if (u) { const free = 952 - b.scrollWidth - 18; u.style.fontSize = '34px'; const f = Math.min(34, (34 * free) / u.scrollWidth); if (f >= 25) u.style.fontSize = f + 'px'; else { t.classList.add('two'); fit(u, 952, 34, 25, '每日副标题'); } }
+      if (e) {
+        const position = document.createElement('span');
+        position.className='dayIndex';
+        position.textContent = (part?'续 '+part+'  ·  ':'')+String(i+1).padStart(2,'0')+' / '+String(days.length).padStart(2,'0');
+        hd.appendChild(position);
+        fit(e, 952-position.offsetWidth-32, t.classList.contains('two') ? 34 : 42, 24, '每日英文');
+      }
+      // 标题多占一行时整块往下让，竖照按主体框分配图高。
+      const y = Math.max(262, Math.ceil(top(hd,n)) + hd.offsetHeight + 40);
+      const room = 1132-y-19*(sp.length-1);
+      const heights = Subject.heights(sp,room);
+      if (!heights && sp.length>1) {
+        n.remove();
+        return false;
+      }
+      n.querySelector('.ls').style.top = y + 'px';
       [...n.querySelectorAll('.s')].forEach((r, j) => {
-        r.style.height = Math.round(each) + 'px'; const tx = r.querySelector('.tx'), s = r.querySelector('h3 span'), g = document.createRange(); g.selectNodeContents(s);
+        const each = heights ? heights[j] : room;
+        r.style.height = each+'px';
+        Subject.place(r.querySelector('.pc .ph'),sp[j],say,'第'+(i+1)+'天「'+sp[j].t+'」');
+        const tx = r.querySelector('.tx'), s = r.querySelector('h3 span'), g = document.createRange(); g.selectNodeContents(s);
         const title = r.querySelector('h3');
         // 优先让短地名单行，长地名分行，图框与右边文字保持相同的中心线。
         for (let size=35;size>=29;size-=2) {
@@ -153,6 +171,7 @@ const Note = (() => {
         if (tx.scrollHeight > each + 4) say(`✗第 ${i + 1} 天「${sp[j].t}」的字太多，说明留两小句，每句十二个字以内`);
       });
       out.push({ name: `${String(out.length+1).padStart(2, '0')}_D${i+1}${part?'_续'+part:''}`, node: n });
+      return true;
     }
     days.forEach((x,i)=>{
       if (x.page===false) return;
@@ -160,7 +179,17 @@ const Note = (() => {
       if (!pics.length && d.plan===false) say('✗第'+(i+1)+'天没有配图，请开启行程页或补照片');
       // 四张分成两组双图，避免最后一页只剩一张。
       let part=0;
-      while (pics.length) detail(x,i,pics.splice(0,pics.length===4?2:3),part++);
+      while (pics.length) {
+        let count=pics.length===4?2:Math.min(3,pics.length);
+        while (count>0 && !detail(x,i,pics.slice(0,count),part)) {
+          // 三张放不下时，优先将竖拍主图单独放大，保留后两张横图的宽度。
+          const first=pics[0].photo, last=pics[count-1].photo;
+          count = count===3 && first?.h/first?.w > last?.h/last?.w ? 1 : count-1;
+        }
+        if (!count) { say('✗第'+(i+1)+'天无法分组'); break; }
+        pics.splice(0,count);
+        part++;
+      }
     });
     if (!d.back && days.length && !D.slots) say('没写底图（back），行程页和每天那几页先用浅色渐变垫着。放一张没有人、天空干净的竖照片会更好看');
     if (out.length > 18) say(`一共 ${out.length} 张，一条笔记可能放不下，发布页说能放几张就挑几张`);

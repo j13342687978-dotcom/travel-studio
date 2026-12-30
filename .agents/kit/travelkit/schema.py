@@ -72,9 +72,10 @@ PARTS = {
 POSTER["tour"] = {**{k: v for k, v in BASE.items() if k not in ("sub", "badge")}, "look": one("海岛", "喜庆", "大漠", "山水"), "titleArt": ("text", '"标题.png"，透明底'), "code": TEXT, "tags": TEXTS, "sticker": TEXTS, "gift": TEXTS, "route": TEXTS, "promo": TEXT,
                   "price": ("price", '{"amount": 2999, "unit": "元/人", "note": "两人平摊"}'), "dates": ("dates", '{"label": "日期", "items": ["1月9日", "1月16日"]}'), "badges": ("badges", '[{"icon": "nobuy", "t": "自由探索"}]'),
                   "sections": ("sections", '[{"type": "spots", "head": "必玩景点", "photos": [...]}]'), "end": TEXT, "qrNote": TEXT, "lanterns": BOOL, "versions": TEXTS, "sourceShort": TEXT}
-NOTE_SPOT = {"photo": PHOTO, "focus": FOCUS, "t": TEXT, "d": TEXT}
+SUBJECT = ("subject", "原图主体框 [左, 上, 右, 下]，从 0 到 1，左小于右、上小于下")
+NOTE_SPOT = {"subject": SUBJECT, "photo": PHOTO, "focus": FOCUS, "t": TEXT, "d": TEXT}
 NOTE_DAY = {"t": TEXT, "sub": TEXT, "stay": TEXT, "line": TEXT, "spots": ("items", '[{"photo": "…", "t": "…", "d": "…"}]'), "lines": TEXTS, "photos": BOOL, "page": BOOL}
-POSTER["note"] = {"look": one("晴空", "暖沙", "青山"), "photo": PHOTO, "focus": FOCUS, "back": PHOTO, "backFocus": FOCUS, "title": TEXTS, "en": TEXTS, "sub": TEXT, "time": TEXTS, "prices": ("prices", '[{"name": "人均花费", "amount": 4999}]'), "note": TEXT, "stops": TEXTS, "ride": one("飞机", "高铁", "大巴", "自驾", "轮船", "不画"),
+POSTER["note"] = {"subject": SUBJECT, "look": one("晴空", "暖沙", "青山"), "photo": PHOTO, "focus": FOCUS, "back": PHOTO, "backFocus": FOCUS, "title": TEXTS, "en": TEXTS, "sub": TEXT, "time": TEXTS, "prices": ("prices", '[{"name": "人均花费", "amount": 4999}]'), "note": TEXT, "stops": TEXTS, "ride": one("飞机", "高铁", "大巴", "自驾", "轮船", "不画"),
                   "words": TEXTS, "points": ("points", '[{"t": "…", "d": ["…", "…"]}]'), "big": TEXT, "covers": TEXTS, "line": TEXT, "plan": ("plan", '"参考行程"，不要这一张就写 false'), "planTitle": TEXT, "days": ("days", '[{"t": "…", "spots": […]}]'), "source": TEXT, "sourceShort": TEXT}
 for template in ("note", "social"):
     POSTER[template]["edition"] = one("画报", "经典")
@@ -103,6 +104,10 @@ class Checker:
             ok = isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1
         elif kind == "bool":
             ok = isinstance(v, bool)
+        elif kind == "subject":
+            ok = (isinstance(v, list) and len(v) == 4
+                  and all(type(x) in (int, float) and 0 <= x <= 1 for x in v)
+                  and v[0] < v[2] and v[1] < v[3])
         elif kind == "focus":
             ok = isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
             if ok and any(x > 1 or x < 0 for x in v):

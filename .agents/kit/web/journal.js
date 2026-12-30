@@ -77,6 +77,8 @@ const Journal = (() => {
       if(r.scrollWidth<=r.clientWidth+1) break;
     }
 
+    Subject.place(n.querySelector('.jpic .ph'),d,say,'画报封面');
+
     function head(main,sub) {
       return `<div class="jhead"><h2 class="jfit">${bold(main)}</h2>${sub?`<span class="jfit">${bold(sub)}</span>`:''}</div>`;
     }
@@ -138,7 +140,8 @@ const Journal = (() => {
         const pair=portrait?[]:[...p.querySelectorAll('.n3 figure:not(:first-child) figcaption')];
         const height=Math.max(0,...pair.map(x=>x.offsetHeight));
         pair.forEach(x=>x.style.minHeight=height+'px');
-        for(const fig of p.querySelectorAll('figure')) {
+        for(const [j,fig] of [...p.querySelectorAll('figure')].entries()) {
+          Subject.place(fig.querySelector('.jpic .ph'),group[j],say,group[j].t);
           if(fig.querySelector('.jpic').clientHeight<200) say('✗第'+(i+1)+'天图片空间不足，请精简景点说明');
         }
       }

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import io
+from html import escape
+from urllib.parse import quote
 import json
 import re
 import shutil
@@ -236,6 +238,35 @@ def _swap(project: Path, fresh: Path, files: list[Path]) -> list[Path]:
     return [out / p.name for p in files]
 
 
+def mobile_preview(project: Path, files: list[Path]) -> Path:
+    """用相对路径展示本次实际交付的 JPG，保留原图供放大核对。"""
+    path = project / "检查" / "套图预览.html"
+    path.parent.mkdir(exist_ok=True)
+    cards = []
+    for i, pic in enumerate(files, 1):
+        src = "../" + quote(pic.relative_to(project).as_posix())
+        caption = escape(pic.stem.replace("_", " · "))
+        cards.append(f'<figure><a href="{src}"><img loading="lazy" width="1080" height="1440" '
+                     f'src="{src}" alt="{caption}"></a><figcaption>{i:02} / {len(files):02}　{caption}</figcaption></figure>')
+    path.write_text("""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>套图预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#153749;text-align:center;font:15px system-ui}
+header{padding:24px 0 8px}h1{font-size:22px;margin:0 0 8px}
+input{position:absolute;opacity:0}label{display:inline-block;padding:9px 20px;background:#fff;cursor:pointer}
+input:checked+label{background:#145570;color:white}input:focus-visible+label{outline:3px solid orange}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),390px));justify-content:center;
+gap:24px 14px;margin:22px auto 48px;padding:0 8px;max-width:1250px}
+#feed:checked~main{display:block;max-width:406px}figure{margin:0 auto 16px;width:100%}
+img{width:100%;height:auto;display:block}figcaption{padding:8px 0;font-size:13px}
+</style><header><h1>套图预览</h1>点开图片查看原图</header>
+<input type="radio" name="mode" id="all" checked><label for="all">整套对照</label>
+<input type="radio" name="mode" id="feed"><label for="feed">手机宽度</label>
+<main>""" + "".join(cards) + "</main></html>", encoding="utf-8")
+    return path
+
+
 def make(project: Path, slots: bool = False) -> list[Path]:
     """slots 是看空白版式：没填的地方画成虚线框，图存到「检查」，不进「成品」。"""
     spec = on_screen(schema.poster(load_json(project / SPEC), TEMPLATES))
@@ -254,7 +285,7 @@ def make(project: Path, slots: bool = False) -> list[Path]:
         elif isinstance(v, list):
             [walk(x, where) for x in v]
         elif isinstance(v, dict):
-            [walk(x, where) for k, x in v.items() if k not in ("photo", "back", "titleArt", "type", "look", "icon", "layout", "pos", "focus", "backFocus", "covers", "best", "hint") and not (k in ("from", "to") and not isinstance(x, str))]
+            [walk(x, where) for k, x in v.items() if k not in ("photo", "back", "titleArt", "type", "look", "icon", "layout", "pos", "focus", "subject", "backFocus", "covers", "best", "hint") and not (k in ("from", "to") and not isinstance(x, str))]
 
     walk(d)
     check_words(texts + [("口号", b.get("slogan") or "")], b, rep, final=not slots)
@@ -317,6 +348,8 @@ def make(project: Path, slots: bool = False) -> list[Path]:
         warn(x)
     for f in files:
         ok(str(f))
+    if t == "note" and not slots and not broken:
+        ok(f"套图预览 {mobile_preview(project, files)}")
     if slots:
         return files
     lines = ["# 检查结果", ""] + [f"- 必须改：{x}" for x in broken] + [f"- 看一下：{x}" for x in soft] + (["- 自动检查没发现问题"] if not broken and not soft else [])
