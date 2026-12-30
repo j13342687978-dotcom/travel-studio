@@ -5,7 +5,7 @@ description: 把本人旅行视频和照片剪成竖屏 Vlog、旅行回忆、�
 
 # 我的旅行短片
 
-从包含 .agents/kit 的工作室根目录运行，遵循根目录 AGENTS.md。下文 kit 在 Windows 用 `.\kit.cmd`，在 Mac 用 `bash .agents/kit/kit`。先读已有的个人偏好。没有指定发布平台时只做本地版本，不附联系方式、销售话术或工作室标志。
+从包含 .agents/kit 的工作室根目录运行，遵循根目录 AGENTS.md。下文 kit 在 Windows 用 `.\kit.cmd`，在 Mac 用 `bash .agents/kit/kit`。按 AGENTS.md 的“每做一条，按反馈改进”执行。新建时传入已知的账号或栏目，修改前用 `kit prefs show --project "项目"` 读取该作品的偏好，交付和收到反馈时复盘。没有指定发布平台时只做本地版本，不附联系方式、销售话术或工作室标志。
 
 ## 四种片子怎么选
 

@@ -4,10 +4,9 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import re
-import shutil
 from pathlib import Path
 
-from . import poster, scan, timeline
+from . import poster, preferences, scan, timeline
 from .util import CMD, EXAMPLES, KIT, PROJECTS, KitError, clean_name, load_json, ok, save_json, say
 
 COPY = """# 分享草稿（按需填写）
@@ -65,7 +64,7 @@ def copy(which: str, name: str = "", theme: str = "") -> None:
     say(f"  运行 {CMD} {'render' if src.name == '片子.json' else 'poster'} {folder.name}")
 
 
-def new(kind: str, template: str, name: str) -> None:
+def new(kind: str, template: str, name: str, account=None, column=None) -> None:
     kinds = {"video": timeline.TEMPLATES, "poster": poster.TEMPLATES, "视频": timeline.TEMPLATES, "海报": poster.TEMPLATES}
     if kind not in kinds:
         raise KitError(f"不认识「{kind}」", "写 video 或 poster")
@@ -73,8 +72,11 @@ def new(kind: str, template: str, name: str) -> None:
     if template not in kinds[kind]:
         names = "、".join(f"{k}（{v['name'] if isinstance(v, dict) else v}）" for k, v in kinds[kind].items())
         raise KitError(f"没有「{template}」这个模板", "可以写 " + names)
+    prefs = preferences.load(preferences.scope(account, column))
+    spec = load_json(KIT / "templates" / f"{kind}_{template}.json")
     folder = _folder(name)
-    shutil.copy(KIT / "templates" / f"{kind}_{template}.json", folder / ("片子.json" if kind == "video" else "海报.json"))
+    preferences.start(folder, spec, kind, prefs)
+    save_json(folder / ("片子.json" if kind == "video" else "海报.json"), spec)
     ok(f"建好了：{folder}")
     say(f"  1. 把素材放进 {folder / '素材'}")
     say(f"  2. 运行 {CMD} scan {folder.name} 看素材" + ("" if kind == "video" else "，对着总览图认清每张是哪里；再改 海报.json，把【】都换掉"))

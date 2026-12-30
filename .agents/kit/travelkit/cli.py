@@ -17,6 +17,12 @@ HELP = f"""我的旅行工作室
   {CMD} new poster <模板> <名字>     新建海报项目，模板：note 小红书套图、tour 旅行长图、guide 攻略、festival 节日、social 封面配图
   {CMD} copy <示例> [--theme 手记]   把示例复制成自己的项目，套用个人风格，看看是什么样
 
+  new 和 prefs 可加 --account 账号、--column 栏目，省略时使用独立的未命名范围
+  {CMD} prefs show [--project 项目]      查看默认和待确认的偏好
+  {CMD} prefs record <键> <值> --project 项目 [--always]   记录反馈，--always 立即设为默认
+  {CMD} prefs forget <键>               忘记一项偏好
+  {CMD} prefs clear                     清空当前范围
+
   视频
   {CMD} scan <项目>                 看素材，出总览图和素材表（素材里有 HEIC 照片时要沙盒外）
   {CMD} voices                      试听现成的旁白声音（沙盒外）
@@ -51,6 +57,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--cn", action="store_true")
     ap.add_argument("--redo", default="")
     ap.add_argument("--theme", default="")
+    ap.add_argument("--account")
+    ap.add_argument("--column")
+    ap.add_argument("--project")
+    ap.add_argument("--always", action="store_true")
     a = None
     try:
         a = ap.parse_args(argv)
@@ -88,6 +98,13 @@ def _go(a) -> int:
 
     brand.ensure()  # 第一次用：放好自己填的 设置.json 和 个人偏好.md
     one = a.rest[0] if a.rest else ""
+    if a.cmd == "prefs":
+        from . import preferences
+
+        preferences.run(a)
+        return 0
+    if a.always or a.project is not None or (a.cmd != "new" and (a.account is not None or a.column is not None)):
+        raise KitError("账号和栏目只用于 new 和 prefs，--always 和 --project 只用于 prefs")
     if a.cmd == "doctor":
         from . import doctor
 
@@ -97,7 +114,7 @@ def _go(a) -> int:
 
         if len(a.rest) < 3:
             raise KitError("还差名字", f"例如：{CMD} new video mix 香港一日")
-        create.new(a.rest[0], a.rest[1], " ".join(a.rest[2:]))
+        create.new(a.rest[0], a.rest[1], " ".join(a.rest[2:]), a.account, a.column)
         return 0
     if a.cmd == "copy":
         from . import create

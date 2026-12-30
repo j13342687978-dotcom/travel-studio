@@ -2,14 +2,14 @@
  "说明": "排版示例，行程和数字均为虚构。素材来源见对应目录的 CSV。",
  "template": "note",
  "data": {
-  "look": "晴空",
+  "look": "青山",
   "photo": "示例/素材/海岛/示意_海边一家.jpg",
   "focus": [
    0.5,
    0.6
   ],
   "back": "示例/素材/海岛/底图_海天.jpg",
-  "title": "普吉岛亲子",
+  "title": "普吉岛",
   "en": [
    "PHUKET FAMILY",
    "HOLIDAY"
@@ -163,8 +163,9 @@
     "page": false
    }
   ],
-  "source": "示例：行程、价格都是编的。照片 Vyacheslav Argenberg、Arthur Taksin（CC BY 4.0），Phuket@photographer.net、Sharon Hahn Darlin（CC BY 2.0），有裁切和调色；人物和部分画面为 AI 示意图",
-  "sourceShort": "示例：行程、价格都是编的，人物为 AI 示意图",
-  "plan": "旅行手记"
+  "source": "示例：行程仅作示意。照片 Vyacheslav Argenberg、Arthur Taksin（CC BY 4.0），Phuket@photographer.net、Sharon Hahn Darlin（CC BY 2.0），有裁切和调色；人物和部分画面为 AI 示意图",
+  "sourceShort": "示例：行程仅作示意，人物为 AI 示意图",
+  "plan": "行程一览",
+  "edition": "画报"
  }
 }

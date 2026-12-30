@@ -9,7 +9,7 @@
    0.6
   ],
   "back": "示例/素材/大漠/底图_沙天.jpg",
-  "title": "敦煌亲子",
+  "title": "敦煌",
   "en": [
    "DUNHUANG FAMILY",
    "JOURNEY"
@@ -155,8 +155,9 @@
     "page": false
    }
   ],
-  "source": "示例：行程、价格都是编的。照片 Hiroki Ogawa、guan、Immanuel Giel、Jiaqian AirplaneFan（CC BY 3.0），AkakiBalanchivadze（CC BY 4.0），有裁切；人物和部分画面为 AI 示意图",
-  "sourceShort": "示例：行程、价格都是编的，人物为 AI 示意图",
-  "plan": "旅行手记"
+  "source": "示例：行程仅作示意。照片 Hiroki Ogawa、guan、Immanuel Giel、Jiaqian AirplaneFan（CC BY 3.0），AkakiBalanchivadze（CC BY 4.0），有裁切；人物和部分画面为 AI 示意图",
+  "sourceShort": "示例：行程仅作示意，人物为 AI 示意图",
+  "plan": "行程一览",
+  "edition": "画报"
  }
 }

@@ -76,6 +76,10 @@ NOTE_SPOT = {"photo": PHOTO, "focus": FOCUS, "t": TEXT, "d": TEXT}
 NOTE_DAY = {"t": TEXT, "sub": TEXT, "stay": TEXT, "line": TEXT, "spots": ("items", '[{"photo": "…", "t": "…", "d": "…"}]'), "lines": TEXTS, "photos": BOOL, "page": BOOL}
 POSTER["note"] = {"look": one("晴空", "暖沙", "青山"), "photo": PHOTO, "focus": FOCUS, "back": PHOTO, "backFocus": FOCUS, "title": TEXTS, "en": TEXTS, "sub": TEXT, "time": TEXTS, "prices": ("prices", '[{"name": "人均花费", "amount": 4999}]'), "note": TEXT, "stops": TEXTS, "ride": one("飞机", "高铁", "大巴", "自驾", "轮船", "不画"),
                   "words": TEXTS, "points": ("points", '[{"t": "…", "d": ["…", "…"]}]'), "big": TEXT, "covers": TEXTS, "line": TEXT, "plan": ("plan", '"参考行程"，不要这一张就写 false'), "planTitle": TEXT, "days": ("days", '[{"t": "…", "spots": […]}]'), "source": TEXT, "sourceShort": TEXT}
+for template in ("note", "social"):
+    POSTER[template]["edition"] = one("画报", "经典")
+POSTER["social"]["look"] = POSTER["note"]["look"]
+
 COVER_SIZES = ("9:16", "3:4", "1:1", "4:3", "2.35:1")
 PAGE = {"photo": PHOTO, "focus": FOCUS, "head": TEXT, "points": ("points", '["要点一", {"t": "要点二", "d": "补一句"}]'), "card": ("card", ""), "source": TEXT}
 

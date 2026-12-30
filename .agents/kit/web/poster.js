@@ -106,6 +106,10 @@
       for (const r of d.covers || ['9:16', '3:4']) {
         if (!SIZE[r]) { say(`封面比例 ${r} 不认识，能写 ${Object.keys(SIZE).join('、')}`); continue; }
         const [w, h, name] = SIZE[r], wide = w > h, pad = wide ? 70 : 54, low = d.pos === 'bottom', m = mark(true);
+        if (d.edition === '画报') {
+          Journal.cover(d, { add, say, photo, lines, mark, B }, out, { w, h, name, low });
+          continue;
+        }
         const n = add(`<div class="poster air cv ${low ? 'low' : ''}" style="width:${w}px;height:${h}px">${photo(d.photo, d.focus)}<div class="veil ${low ? 'b tall' : 't'}"></div>${low ? '' : '<div class="veil b"></div>'}<div class="copy" style="left:${pad}px;width:${w - pad * 2}px">${d.en && r !== '2.35:1' ? `<div class="en" aria-hidden="true">${latin(d)}</div>` : ''}${lines(d.title).map((x) => `<div class="big">${bold(x)}</div>`).join('')}${d.kicker ? `<div class="kk">${clause(d.kicker)}</div>` : ''}</div>${m ? `<div class="lg ft">${m}</div>` : ''}${d.column ? `<div class="col">${words(d.column)}</div>` : ''}</div>`);
         const c = n.querySelector('.copy'), v = n.querySelector('.veil'), en = n.querySelector('.en'); if (en) fitLine(en, w - pad * 2, wide ? 96 : 116, 40);
         titles(c, w - pad * 2, r === '9:16' ? 190 : r === '3:4' ? 184 : r === '1:1' ? 164 : r === '4:3' ? 158 : 146, 60);
@@ -120,6 +124,10 @@
       }
       const total = (d.pages || []).length;
       (d.pages || []).forEach((p, i) => {
+        if (d.edition === '画报' && !p.card) {
+          Journal.article(d,p,i,total,{add,say,photo,mark},out);
+          return;
+        }
         const n = add(`<div class="poster air sp ${p.card ? 'cd' : ''}"><div class="bgp soft">${photo(d.back || p.photo, d.back ? d.backFocus : p.focus)}</div>${p.card ? '<div class="sheet"></div>' : ''}<div class="top">${photo(p.photo, crop(p, p.card ? 2.6 : 1.4))}</div><div class="h"><div class="tx">${words(p.head)}</div></div>${p.points ? `<div class="pts">${p.points.map((x) => `<div>${TICK}<span>${words(x.t || x)}${x.d ? `<small>${words(x.d)}</small>` : ''}</span></div>`).join('')}</div>` : ''}<div class="btm"><span data-fine>${words(p.source || d.source || '')}</span><span class="pg">${i + 1} / ${total}</span></div></div>`);
         fit(n.querySelector('.h .tx'), 950, 74, 44, '小标题');
         if (p.card) card(n, p.card, { x: 70, y: 560, w: 940, h: 750 }, `第 ${i + 1} 张`, 1.35);
@@ -135,7 +143,12 @@
     if (want.includes('长图')) out.push({ name: daily ? `行程长图${day?.from > 1 ? `_D${day.from}起` : ''}` : '旅行长图', node: Tour.build(d, k) });
     if (want.includes('朋友圈版')) out.push({ name: '朋友圈版', node: Tour.build(d, k, true) });
   };
-  T.note = (d) => Note.build(d, { add, say, photo, lines, isNum, money, B, D, mark, crop, quiet }, out);
+  T.note = (d) => {
+    const special = d.prices?.length || d.points?.length || d.covers || d.words?.length || d.big;
+    if (special && d.edition === '画报') say('指定了经典封面字段，这套图将使用经典版式');
+    const layout = d.edition === '画报' && !special ? Journal : Note;
+    layout.build(d, { add, say, photo, lines, isNum, money, B, D, mark, crop, quiet }, out);
+  };
   const text = (s) => (s.match(/[\u4e00-\u9fff]/g) || []).length;
   const size = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => { dims[src] = [i.naturalWidth || 400, i.naturalHeight || 120]; ok(); }; i.onerror = () => { say('✗个性化设置里的图片打不开：' + decodeURI(src).split('/').pop()); ok(); }; i.src = src; });  // 标志先量好大小，排版时才知道占多宽
   const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = ok; i.onerror = () => { say('✗工具自带的图打不开：' + src); ok(); }; i.src = src; });
